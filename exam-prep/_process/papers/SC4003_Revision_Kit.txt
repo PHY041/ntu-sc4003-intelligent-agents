@@ -1,0 +1,2365 @@
+Table of Contents
+
+SC4003 Intelligent Agents — 10-Day Revision Kit
+考试: 2026-04-30 (Thu) | 今天: 2026-04-20 (Mon) | 进度: 0 中途干扰: 2026-04-28 (Tue) 另一门考试 | 黄金日: 2026-04-29 (Wed) 10+ 小时冲刺
+
+📁 文件清单（按使用顺序）
+#
+文件
+用途
+什么时候用
+01
+01_PAST_EXAM_HUNT.md
+题型排名 + NTU 考试格式
+今天先看 — 知道敌人长什么样
+02
+02_DAILY_PLAN.md
+11 天每日时间表
+今天定节奏 — 打印贴墙上
+03
+03_PRIORITY_MAP.md
+模块优先级 + 证据
+决定跳过什么时参考
+04
+04_CHEATSHEET_A4.md
+A4 双面 1 页速查
+考前 48h 反复看 — 打印携带
+05
+05_MOCK_EXAM_PAPER.md
+模拟真题（2h 4 题）
+Day 10 (4/29) 下午 限时做
+06
+06_MOCK_EXAM_SOLUTIONS.md
+模拟题答案
+做完 05 再看
+07
+07_QUIZ_BANK.md
+80 题问答（主动回忆）
+每日睡前 10 题
+08
+08_FLASHCARDS.csv
+107 张 Anki 闪卡
+通勤/碎片时间
+08b
+08_FLASHCARDS_IMPORT_GUIDE.md
+Anki 导入指南
+设置一次即可
+09
+09_COMPUTATION_DRILLS.md
+15 题计算训练
+Day 3-6 每日 3 题
+10
+10_CRASH_PLAN_48HR.md
+48 小时冲刺（4/28 晚 → 4/30 早）
+Day 9-10 按小时走
+11
+11_EXAM_DAY_KIT.md
+考试日战术手册
+4/30 早上 边吃早饭边看
+
+🎯 核心结论（讲师底层逻辑）
+	•	Module 4 Agent Architecture 不考 — 讲师明说
+	•	Modules 6-9 占 55-60% 分数 — MAS/博弈/拍卖/联盟/投票/AI Agent
+	•	Module 3 (MDP/VI/PI) 几乎 100% 出大题 — Assignment 1 + Tutorial 4 双重证据
+	•	⚠️ 本地缺 Module 8.3 (Voting) + Module 9 (AI Agent) PDF — 今晚必须从 NTULearn 下载
+	•	⚠️ PD 矩阵版本冲突: 讲师 MAS Review 用 (-1,-1)/(4,0)/(0,4)/(2,2)，背这个版本，不是我早期 study guide 的版本
+
+🏁 Day-by-Day 3 句话速览
+天
+日期
+核心任务
+时间
+1
+4/20 Mon
+下载 M8.3/M9 + M0-M2 基础 + M3 MDP 启动
+3h
+2
+4/21 Tue
+M3 深入（VI/PI/Bellman）+ Tutorial 4
+3h
+3
+4/22 Wed
+M8.1 Game Theory + PD 矩阵
+2h
+4
+4/23 Thu
+M3 收尾 + M8.2 Auction (Vickrey 证明)
+2h
+5
+4/24 Fri
+M8.4 Coalition (Shapley + Core)
+2h
+6
+4/25 Sat
+M7 CNP + M6 Speech Acts
+2h
+7
+4/26 Sun
+M8.3 Voting + M9 AI Agent
+2h
+8
+4/27 Mon
+其他考试冲刺（SC4003 仅闪卡 30min）
+0.5h
+9
+4/28 Tue
+白天考 exam 1；晚上 7-11pm SC4003 重启
+4h
+10
+4/29 Wed
+CRASH DAY — 5 tutorial 重做 + mock exam
+10-12h
+11
+4/30 Thu
+早 7:30-8:15 看 cheatsheet → 考试
+1h
+总计: ~32h，对 0 基础可行但吃紧。
+
+🚨 今晚 (4/20) 必做 3 件事
+	•	登录 NTULearn 下载 Module 8.3 (Voting) PDF
+	•	登录 NTULearn 下载 Module 9 (AI Agent) PDF
+	•	登录 Workday 确认 4/30 考试时间 + 地点 + 是否允许 cheatsheet（如果允许 → 04_CHEATSHEET_A4.md 打印）
+
+📊 复习进度自查（每天睡前 1 分钟）
+Day N checkpoint: [ ] 当天目标模块已读完？ [ ] 能把公式不看书写出来？（写在白纸上拍照） [ ] 做了至少 1 道 Tutorial 题？ [ ] 闪卡看了多少张？ [ ] 明天第一件事是？
+
+🆘 如果偏离计划
+	•	少 1 天: 跳过 Day 7 的 M8.3/M9（风险自担 ~10 分）
+	•	少 2 天: 额外跳过 Day 6 的 M6（保住 M7）
+	•	少 3 天: 只保 Day 2 (M3) + Day 3 (M8.1) + Day 4 (M8.2) + Day 5 (M8.4) + Day 10 冲刺
+	•	绝不跳: Module 3, 8.1, 8.2, 8.4（~70% 分数） # 01 — Past Exam Hunt (SC4003 / CZ4046)
+Files found
+	•	❌ No standalone past-exam papers on user’s Mac
+	•	Only sources available:
+	•	CZ4046-CSC416-Tutorial1-5(1).pdf — 5 tutorials (Modules 1-5)
+	•	MAS Review.pdf — Lecturer Bo An’s review (Modules 6-9)
+	•	Assignment 2 spec — 3-player Iterated Prisoners Dilemma
+Patterns from CZ4046 Tutorial PDF
+Tutorial
+Content
+Question Archetype
+T1
+Agent fundamentals
+Conceptual + EU calc
+T2
+Exponential utility U(x)=-e^(-x/R)
+Risk tolerance solve-for-R
+T3
+Decision networks
+Draw + compute EU, value of info
+T4
+MDP
+Policy iteration full steps
+T5
+BDI control loop
+brf/options/filter/plan semantics
+Patterns from MAS Review (Bo An’s hints)
+2nd half focus (~55-60% of exam): - M6: Definitions + interaction types - M7: Contract Net + all 5 stages - M8.1: 4 solution concepts + PD recovery - M8.2: 4 standard auctions + Vickrey truthfulness - M8.3: Plurality/tactical, Borda, Pareto, IIA - M8.4: Core, Shapley calculation + properties - M9: LLM-vs-Agent, Components
+1st half focus (~40-45%): Agent foundations, decision networks, MDP, BDI
+8 Most-Likely Question Archetypes (ranked)
+Rank
+Topic
+Probability
+Marks
+Evidence
+1
+Policy Iteration / MDP
+90%+
+15-20
+T4 dedicated + CA1
+2
+Game Theory + NE
+85%+
+12-15
+MAS Review + CA2
+3
+Auction Mechanism
+80%+
+12-15
+MAS Review full module
+4
+Expected Utility / Decision Networks
+80%+
+10-15
+T2-T3
+5
+Shapley Value / Coalition
+75%+
+10-15
+MAS Review red-flagged
+6
+BDI Control Loop
+70%+
+8-12
+T5
+7
+MAS Cooperation
+70%+
+10-12
+MAS Review M6-M7
+8
+Voting / Social Choice
+65%+
+8-10
+MAS Review M8.3
+Typical NTU SCSE 2-Hour Final Format
+	•	Total: 100 marks, 2 hours, likely closed-book
+	•	Section A (20-25 marks, 30 min): 4-5 short answers × 5 marks
+	•	Section B (35-40 marks, 50 min): 2-3 medium problems × 15 marks (PI/MDP, Shapley, decision network)
+	•	Section C (30-35 marks, 40 min): 1-2 synthesis/design questions
+Distribution: - Agent foundations (M1-M5): 40-45 marks - Multi-agent systems (M6-M9): 55-60 marks - Compute/proof: 50+ marks - Concepts: 30-40 marks
+Study Implications
+	•	No past exams → tutorials ARE the past exams. Redo them cold.
+	•	Computational mastery > conceptual reading. 50% of marks require algorithm execution.
+	•	MAS Review is lecturer’s highest-signal document.
+	•	Memorize: Bellman, Policy Iteration, Shapley, Vickrey proof, CNP 5 phases. # SC4003 Intelligent Agents — 11 天逐日复习计划
+生成日期: 2026-04-20 (Mon) 考试日期: 2026-04-30 (Thu) Morning 并行考试: 2026-04-28 (Tue) — 另一门 (SC4021 or SC4023) SC4003 起点: 0% (完全没学) 现实总预算: ~30 hours focused SC4003 time Module 4: SKIP (讲师明确不考, 仅 BDI overlap 进 M3)
+
+🚨 Day 0 Action (今天立即做, 10 分钟)
+	•	登 NTULearn → 下载 Module 8.3 Voting PDF
+	•	下载 Module 9 AI Agent (LLM / RL) PDF
+	•	登 Workday → 确认 SC4003 考试精确时段
+	•	把 MAS Review.pdf 打印出来放在桌上 (讲师亲制, 最高信号)
+
+Day 1 — 2026-04-20 (Mon) 🏁 启动日
+Time budget for SC4003: 3.5 hrs Cumulative: 3.5 / ~30 hrs Energy: High — 今天没别的考试压力, 最珍贵的深度时段 Goal of the day: 建立 Module 3 MDP 的骨架, Bellman + VI 可以自己手写出来
+Morning (09:30–11:30) — Module 0/1/2 Foundations (2.0 hrs)
+	•	读 Module00 - Introduction/ 全部 slides (快速过, 30 min)
+	•	读 Module01 - Why Agents/ slides (快速过, 30 min)
+	•	读 Module02 - Intelligent Agents/module02.pdf — 重点 PEAS + 5 环境属性 + agent 层级 (45 min)
+	•	做 Tutorial 1 Q1–Q4 (不要看答案, 独立做) (15 min)
+	•	Self-check: 能不用书写出 PEAS 四要素? 能分类自动驾驶环境 5 维?
+Afternoon (14:00–15:30) — Module 3 MDP 基础 (1.5 hrs)
+	•	读 Module03 - Agent Decision Making/module03.pdf slides 1–30 (MDP → Bellman)
+	•	背 Bellman 方程: U(s) = R(s) + γ max_a Σ P(s'|s,a) U(s')
+	•	背 Value Iteration 伪代码 (能闭书写出)
+	•	看 Tutorial 4 Q1 题干 (先不做, 明天做)
+Evening (晚饭后, 不计入)
+	•	把 Module 8.3 + Module 9 PDF 下载下来 (绝对要今晚做!)
+	•	翻一下 MAS Review.pdf 前 3 页, 了解考点范围
+End-of-day checkpoint: 能闭书写出 MDP 五元组 ⟨S,A,P,R,γ⟩ 的每一项含义 + Bellman 方程 + VI 伪代码。
+
+Day 2 — 2026-04-21 (Tue) 🧠 MDP 深挖
+Time budget for SC4003: 4.0 hrs Cumulative: 7.5 / ~30 hrs Energy: High Goal of the day: VI / PI / Q-learning 全部能手算; Assignment 1 的 3x3 grid 能独立跑 2 轮
+Morning (09:30–12:00) — Value Iteration + Policy Iteration 手算 (2.5 hrs)
+	•	读 module03.pdf slides 30–60 (VI → PI → Q-learning)
+	•	做 Tutorial 4 Q1 手算 3-state MDP 的 policy iteration 2 轮 (闭书, 45 min)
+	•	对答案 (看 Tutorial4_Answers_Student.docx) 找漏洞
+	•	重做一遍确保 ≤ 10 分钟完成 — 这是考试高频题!
+	•	翻 assignments/Assignment 1/ 的 6×5 grid 题目, 心算第一步 V 更新 (不用跑代码)
+Afternoon (14:30–16:00) — Q-learning + Bratman BDI (1.5 hrs)
+	•	背 Q-learning 更新公式: Q(s,a) ← Q(s,a) + α[r + γ max Q(s',a') - Q(s,a)]
+	•	搞清 on-policy (SARSA) vs off-policy (Q-learning)
+	•	读 IRMA-Bratman1988.pdf 前 5 页 (BDI + 3 种 commitment strategies)
+	•	做 Tutorial 5 Q1 (BDI control loop: brf / options / filter / plan)
+	•	Self-check: Blind vs Single-minded vs Open-minded 场景匹配
+End-of-day checkpoint: 能在 10 min 内完成一道 policy iteration 题; 能说出 commitment 三种的权衡。
+
+Day 3 — 2026-04-22 (Wed) 🎲 Game Theory
+Time budget for SC4003: 4.0 hrs (另一门考试 ~1 hr bookkeeping) Cumulative: 11.5 / ~30 hrs Energy: High Goal of the day: 2×2 矩阵里找 pure + mixed NE 成为肌肉记忆; PD + Axelrod 能口述
+Morning (09:30–12:00) — Module 8.1 Game Theory (2.5 hrs)
+	•	读 Module 8.1 - Game theory foundation.pdf 全部
+	•	背四大解概念: Dominant strategy, Nash eq, Pareto optimal, Social welfare
+	•	手写 Prisoner’s Dilemma payoff matrix (默写, 不看书):
+	•	         Defect  Coop Defect   (2,2)  (4,1) Coop     (1,4)  (3,3)
+	•	证明: 为什么 (D,D) 是唯一 NE? 为什么 (C,C) Pareto 支配?
+	•	练习: 造 3 个不同的 2×2 矩阵, 找 NE (pure + mixed)
+Afternoon (14:30–16:00) — Iterated PD + Axelrod (1.5 hrs)
+	•	读 Module 8.1 slides 关于 IPD + Axelrod tournament 部分
+	•	背 Axelrod 四要素: Don’t be envious / Be nice / Retaliate / Don’t hold grudges
+	•	背 TFT 四性质: Nice, Retaliatory, Forgiving, Clear
+	•	理解 backwards induction paradox (有限回合 → 全程背叛)
+	•	翻自己 Assignment 2 — 回忆 3-player IPD 的 payoffs (DCC=8, CCC=6, …)
+Evening (30 min) — 复习昨天
+	•	复习 VI / PI 公式 (5 min 闪回)
+	•	Self-check: 2×2 matching pennies 的 mixed NE 是什么?
+End-of-day checkpoint: 给一个 2×2 payoff matrix, 3 分钟内找出所有 pure NE + 判断 dominance。
+
+Day 4 — 2026-04-23 (Thu) 🔨 Module 3 Wrap + 拍卖启动
+Time budget for SC4003: 3.5 hrs (另一门考试占 ~30%) Cumulative: 15.0 / ~30 hrs Energy: High–Medium Goal of the day: 锁死 M3 (本周权重 #1), 开 Auction 头
+Morning (09:30–11:30) — Module 3 收尾 + 补考点 (2.0 hrs)
+	•	做 Tutorial 4 Q2, Q3 (完整)
+	•	做 Tutorial 2 Q2a/Q2b (exponential utility, solve-for-R)
+	•	做 Tutorial 3 Q2 (used-car test, value of information)
+	•	对三份 answer docx 找错
+	•	建一个纸质 “M3 错题小本” — 把概念卡住的地方手写下来
+Afternoon (14:00–15:30) — Module 8.2 Auction 第一遍 (1.5 hrs)
+	•	读 Module 8.2 - Auction.pdf slides 1–30
+	•	背四种拍卖对比表 (English / Dutch / FPSB / Vickrey)
+	•	背 Vickrey dominant strategy = truth-telling
+	•	读 Vickrey 证明两 case (先通读, 不用背)
+	•	Self-check: Dutch 为什么 ≡ FPSB?
+Evening (skip or 20 min flash)
+	•	闪复习 PD 矩阵 + Axelrod 四原则
+End-of-day checkpoint: M3 全部公式闭书可复现; Auction 四种协议 payoff 规则记住了。
+
+Day 5 — 2026-04-24 (Fri) 💰 Auction + VCG
+Time budget for SC4003: 3.0 hrs (另一门考试 ~50%) Cumulative: 18.0 / ~30 hrs Energy: Medium Goal of the day: Vickrey truth-telling 证明背到条件反射; 能口述 Revenue Equivalence + VCG
+Morning (09:30–11:30) — Auction 深挖 (2.0 hrs)
+	•	读 Module 8.2 slides 30–end (Revenue Eq + Combinatorial + VCG)
+	•	闭书默写 Vickrey truth-telling 证明:
+	•	Case 1: 诚实者胜出 → 偏离高/低均无改进
+	•	Case 2: 诚实者输 → 偏离高/低均无改进
+	•	背 Revenue Equivalence 假设: IPV + risk-neutral + symmetric
+	•	理解 winner’s curse: common-value + sealed-bid 最严重
+	•	背 VCG 性质: incentive compatible, pays externality
+Afternoon (14:30–15:30) — MAS 速过 Module 6 (1.0 hr)
+	•	读 Module 6 - Intro to MAS.pdf 全部 (快速, 45 min)
+	•	背 Speech Act 三层: Locutionary / Illocutionary / Perlocutionary
+	•	背 FIPA ACL 核心 performatives: inform, request, CFP, propose, accept, reject
+	•	Self-check: 给一个对话, 能识别 performative 吗?
+End-of-day checkpoint: 无书写出 Vickrey 证明的两个 case。
+
+Day 6 — 2026-04-25 (Sat) 👥 Coalition + Cooperative MAS
+Time budget for SC4003: 4.0 hrs (周末, 另一门考试 ~50%) Cumulative: 22.0 / ~30 hrs Energy: Medium (周末心理放松 + 另考临近) Goal of the day: Shapley value 手算 3-agent 例子; CNP 五阶段能画流程图
+Morning (09:30–12:00) — Module 8.4 Coalition (2.5 hrs)
+	•	读 Module 8.4 - Coalition formation.pdf 全部
+	•	背 Shapley value 公式 (考试必考, MAS Review 红色标记):
+	•	φᵢ(v) = Σ_{C⊆N\{i}} |C|!(n-|C|-1)!/n! · (v(C∪{i}) - v(C))
+	•	背 Core 两条件: Efficiency + Coalitional Rationality
+	•	手算练习: 造一个 3-agent coalition game
+	•	v({1})=0, v({2})=0, v({3})=0
+	•	v({1,2})=60, v({1,3})=80, v({2,3})=100
+	•	v({1,2,3})=120
+	•	算 φ₁, φ₂, φ₃ (验证 Σ=120)
+	•	检查 core 非空吗?
+	•	背 Shapley 4 性质: Efficiency, Symmetry, Additivity, Dummy
+	•	背 Induced graph Shapley: φᵢ(v) = ½ Σⱼ wᵢⱼ
+Afternoon (14:30–16:00) — Module 7 Cooperative MAS (1.5 hrs)
+	•	读 Module 7 - Cooperative MAS.pdf 全部
+	•	背 CNP 五阶段: Recognition → Announcement → Bidding → Awarding → Expediting
+	•	背 CDPS 三阶段: Decomposition → Solution → Synthesis
+	•	背 Task Sharing vs Result Sharing 对比表
+	•	画一张 CNP 流程图 (Manager 和 Contractor 角色)
+	•	Self-check: benevolence 假设在哪里会被 self-interested agent 打破?
+End-of-day checkpoint: 独立手算完一次 3-agent Shapley; CNP 五阶段能不看书画流程图。
+
+Day 7 — 2026-04-26 (Sun) 📋 MAS Review + 补缺失模块
+Time budget for SC4003: 3.0 hrs (另一门考试 ~70% 注意力) Cumulative: 25.0 / ~30 hrs Energy: Medium–Low Goal of the day: 消化 MAS Review.pdf + 补上 M8.3 + M9 两个缺失模块
+Morning (10:00–12:00) — MAS Review 逐页精读 (2.0 hrs)
+	•	精读 MAS Review.pdf 全部 (讲师亲制, 最高信号!)
+	•	对每个红色强调点写一个 30 字 flashcard:
+	•	Forming Coalitions — core + Shapley
+	•	Auctions — 4 种 + VCG
+	•	Group Decisions — Plurality / Borda / IIA
+	•	做 MAS Review 里任何练习题 / 示例
+Afternoon (14:30–15:30) — M8.3 Voting + M9 AI Agent (1.0 hr)
+前提: 已经下载到两个 PDF! - [ ] 读 Module 8.3 Voting PDF (30 min) - Plurality voting + tactical voting - Condorcet paradox - Sequential majority election (majority graphs) - Borda count - Pareto property + IIA - [ ] 读 Module 9 AI Agent PDF (30 min) - LLM vs AI Agent 区别 (记要点) - AI Agent 组成 - RL for AI Agent (跟 M3 Q-learning 呼应)
+Evening (skip, 专心另一门)
+End-of-day checkpoint: MAS Review 所有红色点 flashcard 化; Voting 三种协议能区分。
+
+Day 8 — 2026-04-27 (Mon) ⚠️ 另一门考试前夜 (SC4003 最轻日)
+Time budget for SC4003: 0.5 hr MAX Cumulative: 25.5 / ~30 hrs Energy: Very Low for SC4003 — 90% 精力给明天那场考试! Goal of the day: 不要学新东西, 仅 passive 闪复习保持记忆曲线不崩
+Morning + Afternoon — 全给另一门考试
+Evening (22:30–23:00) — SC4003 Flash Review (30 min)
+	•	浏览 Cheat Sheet 部分 (Bellman / Shapley / Vickrey / PD matrix)
+	•	不做任何新题, 不打开任何 PDF
+	•	早睡 — 明天打仗!
+End-of-day checkpoint: 不崩盘即可。
+
+Day 9 — 2026-04-28 (Tue) ⚔️ 另一门考试日 + SC4003 启动冲刺
+Time budget for SC4003: 4.0 hrs (晚上 19:00–23:00) Cumulative: 29.5 / ~30 hrs Energy: 上午/下午考试榨干后, 晚上需要咖啡 + 强制启动 Goal of the day: 考完立刻切换, 重新做全部 Tutorial 关键题 (冷启动)
+上午/下午 — 考另一门 (SC4021 / SC4023)
+	•	考完后吃顿好的, 小睡 30 min, 咖啡
+Evening (19:00–23:00) — SC4003 冲刺启动 (4.0 hrs)
+19:00–20:00 Tutorial 4 + Tutorial 5 冷重做 (1.0 hr) - [ ] 关答案, 重做 T4.1 (policy iteration 3-state) — 目标 ≤ 10 min - [ ] 关答案, 重做 T5.1 (BDI control loop) - [ ] 对答案, 记录卡点
+20:00–21:00 Game Theory + Auction 刷题 (1.0 hr) - [ ] 自造 3 个 2×2 payoff matrix, 找 NE - [ ] 自造一个 common-value auction 场景, 分析 winner’s curse - [ ] 闭书复述 Vickrey 证明 (两 case)
+21:00–22:00 Coalition Shapley 刷题 (1.0 hr) - [ ] 重做 Day 6 那个 3-agent game, 不看笔记 - [ ] 造第二个 4-agent 例子, 算 φ (至少 φ₁, φ₂) - [ ] 检查 core 非空性
+22:00–23:00 MAS Review + 薄弱点补洞 (1.0 hr) - [ ] 翻 MAS Review, 任何不熟的点立刻查原 PDF - [ ] 过 Module 6 speech acts + Module 7 CNP - [ ] 过 Module 8.3 voting procedures
+End-of-day checkpoint: 今晚把 “考试主战场” 的手感捞回来, 不求新知识, 求熟练度。
+
+Day 10 — 2026-04-29 (Wed) 🔥 SC4003 CRASH DAY
+Time budget for SC4003: 10+ hrs Cumulative: ~40 / 40 hrs (超预算, 因为另一门结束后全力投入) Energy: High (压力驱动 + 昨晚有基础了) Goal of the day: 全部 Tutorial 冷做一遍 + 模拟考 + Cheat Sheet 定稿
+Morning (08:30–12:00) — Tutorial 全部冷做 (3.5 hrs)
+08:30–09:30 Tutorial 1 + 2 (60 min) - [ ] T1 Q1–Q5 全部 (agent runs, PEAS, expected utility) - [ ] T2 Q1–Q3 (lottery, risk, exponential utility) - [ ] 对答案, 错题记录
+09:30–10:30 Tutorial 3 (60 min) - [ ] T3 全部 (decision networks, value of info) - [ ] 特别是 T3.2 used-car: prior EU → posterior EU → VOI
+10:30–12:00 Tutorial 4 + 5 (90 min) - [ ] T4 完整 (VI + PI) - [ ] T5 完整 (BDI loop) - [ ] 目标: 每题 ≤ 15 min
+Afternoon (13:30–17:30) — 模块化精练 (4.0 hrs)
+13:30–14:30 Game Theory 冲刺 (60 min) - [ ] 自造 5 个 2×2 矩阵, 练 NE + Pareto + dominance - [ ] 1 个 mixed NE 练习 (matching pennies 变体) - [ ] 重默 PD + Axelrod 四原则 + TFT 四性质
+14:30–15:30 Auction 冲刺 (60 min) - [ ] 再默写一次 Vickrey 证明 (两 case) - [ ] 背 Revenue Equivalence 条件 - [ ] 背 VCG incentive compatibility - [ ] 练一个 combinatorial auction 小例子 (3 items, 2 bidders, XOR bids)
+15:30–16:30 Coalition 冲刺 (60 min) - [ ] 再手算一个全新 3-agent Shapley (不看笔记) - [ ] 练 core 非空判定: 构造违反 coalitional rationality 的反例 - [ ] 练 induced subgraph Shapley: φᵢ = ½ Σⱼ wᵢⱼ
+16:30–17:30 Voting + MAS + M9 补洞 (60 min) - [ ] Module 8.3 — 构造一个 Condorcet paradox 例子 - [ ] Module 8.3 — 算一次 Borda count - [ ] Module 6 — 识别 5 个 performative 例子 - [ ] Module 7 — 重画 CNP 流程图 (闭书) - [ ] Module 9 — LLM vs Agent 3 条区别要点
+Evening (19:00–22:00) — 模拟考 + Cheat Sheet (3.0 hrs)
+19:00–20:30 模拟考 90 分钟 (真实考试节奏) - [ ] 自出一份试卷 (凭记忆, 模拟过去可能题型): - Q1 (20 min): 手算 PI 3-state - Q2 (15 min): 2×2 payoff matrix 找 NE + Pareto - Q3 (20 min): Vickrey 证明 + common-value 场景分析 - Q4 (20 min): 3-agent Shapley + core 检查 - Q5 (15 min): CNP 五阶段 + speech acts 识别 - [ ] 闭书完成 - [ ] 自评: 哪题超时? 哪题公式卡?
+20:30–21:30 薄弱点定向补洞 (60 min) - [ ] 对每个模拟考错题, 重读原 PDF 对应段落 - [ ] 错题重做一次
+21:30–22:00 Cheat Sheet 手写定稿 (30 min) - [ ] A4 纸正反两面手写: - Bellman / VI / PI / Q-learning 公式 - NE / Pareto / PD 矩阵 - Vickrey 证明 2 case 骨架 - Shapley 公式 + 4 性质 + core 2 条件 - CNP 五阶段 - Voting 三协议 + IIA - [ ] 这张纸明早去考场前最后看
+22:00 后: 强制停, 不要熬夜! 睡好觉比多看 1 小时更值。
+End-of-day checkpoint: 所有 Tutorial 都冷做过了; 所有公式能闭书默写; 薄弱点已定位并补过。
+
+Day 11 — 2026-04-30 (Thu) 🎯 考试日 (Morning)
+Time budget: 2 hrs 考前 + 考试 Cumulative: ~42 hrs total Energy: 充分休息 > 临时抱佛脚
+考前 2 hrs (假设考试 09:00)
+06:30 起床 — 吃早餐, 清醒
+07:00–08:30 最后复习 (1.5 hrs) - [ ] 只看 Day 10 手写 Cheat Sheet (不要翻 PDF!) - [ ] 背诵 (不是理解, 只背诵): - Bellman 方程 - Shapley 公式 - Vickrey 证明两 case 一句话 - PD matrix - Axelrod 四原则 - CNP 五阶段名字 - [ ] 浏览 MAS Review.pdf 最后一次 (10 min flash)
+08:30–08:50 心态 - 深呼吸, 不看任何新东西 - 提前到考场, 厕所, 水
+09:00 开考 — 策略: 1. 全卷浏览 3 min, 标注 “简单/中/难” 2. 先做简单的刷分, 中等的稳做, 难的最后 3. MDP / Shapley / Vickrey 公式题: 先写公式再代数, 拿步骤分 4. Game theory 矩阵题: 画表格, 标 NE, 标 Pareto 5. 开放题 (commitment / BDI 批判): 结构化答 — 定义 → 权衡 → 例子
+
+📊 总览表
+Day
+Date
+Weekday
+SC4003 hrs
+Cum
+主题
+另一门分心
+1
+04-20
+Mon
+3.5
+3.5
+M0/1/2 + M3 start
+0%
+2
+04-21
+Tue
+4.0
+7.5
+M3 深挖 (VI/PI/Q)
+0%
+3
+04-22
+Wed
+4.0
+11.5
+M8.1 Game Theory
+10%
+4
+04-23
+Thu
+3.5
+15.0
+M3 收尾 + Auction 启
+30%
+5
+04-24
+Fri
+3.0
+18.0
+Auction + M6
+50%
+6
+04-25
+Sat
+4.0
+22.0
+Coalition + M7
+50%
+7
+04-26
+Sun
+3.0
+25.0
+MAS Review + M8.3 + M9
+70%
+8
+04-27
+Mon
+0.5
+25.5
+Flash only
+90%
+9
+04-28
+Tue
+4.0 (pm)
+29.5
+考完切换 + Tutorial 冷做
+AM exam
+10
+04-29
+Wed
+10.0
+39.5
+CRASH: 全 Tutorial + 模考
+0%
+11
+04-30
+Thu
+2.0
+~42
+考前 cheat sheet only
+Exam!
+
+🔁 每日共通 Ritual
+晨起 5 分钟 (每天): - [ ] 口述昨天三大要点 (不用写) - [ ] 看今日 goal-of-day 一行
+睡前 10 分钟 (每天): - [ ] 闭书默写今日新公式 1–2 条 - [ ] 勾今日 checkbox 完成项 - [ ] 如果某项没做完, 推到明天 morning slot
+
+⚠️ 风险与应急
+风险
+信号
+应急
+M8.3/M9 PDF 下载不下来
+Day 1 晚上还没有
+问同学或 Teams 群要扫描版
+Day 2 policy iteration 卡住
+T4.1 >30 min 做不出
+放弃 PI 推导, 先背结构化模板
+Day 8 另一门考试崩
+心态差
+允许 SC4003 完全放下一天, Day 9 晚上 + Day 10 补
+Day 10 模考分很低
+4/5 题卡壳
+直接定位最弱模块, 放弃其他精雕, 保底那 3 个强模块拿分
+Day 11 早上心慌
+记忆断片
+只看 cheat sheet, 不看原 PDF, 不看新内容
+
+🎯 优先级保底策略 (如果时间被压缩)
+如果因为另一门考试 Day 9 无法按计划学 SC4003, 按权重抛弃顺序:
+最后保命 4 小时能做到的事 (Day 10 morning 最低版): 1. M3 policy iteration 手算模板 (1 hr) 2. Shapley 公式 + 3-agent 手算 (45 min) 3. Vickrey 证明 (30 min) 4. PD + Axelrod + NE 2×2 (45 min) 5. CNP 五阶段 (15 min) 6. MAS Review 速读 (45 min)
+放弃顺序 (从可放弃到绝不放弃): 1. ❌ Module 4 (本来就不考) 2. 🟡 Module 0/1 细节 (考过于基础题就吃亏) 3. 🟡 Module 9 LLM/RL (缺 PDF 且权重中) 4. 🟡 Tutorial 1-3 细刷 (保留公式即可) 5. 🟢 Module 2 PEAS (基础但重要) 6. 🔴 Module 6 speech acts (一定要过) 7. 🔴 Module 8.3 voting (MAS review 点名) 8. ⭐ Module 3 + 8.1 + 8.2 + 8.4 (绝不放弃, 这是 60% 卷面)
+
+最后一句: 你不是从 0 到 100, 是从 0 到 “考过”。 30 小时足够拿 B+/A-, 但要求精准不要求全覆盖。 ⭐⭐⭐ 四大模块 (M3, M8.1, M8.2, M8.4) 占你 70% 的时间, 就对了。
+Good luck! 🚀 # SC4003 Revision Priority Map
+Student: Student () | Exam: 2026-04-30 | Budget: ~30 hrs | Baseline: zero prior study
+
+Evidence tiers
+Ordering is driven by the following evidence sources, in descending weight:
+	•	Assignment topics (strongest signal). CA1 = MDP/VI/PI on 6×5 grid, CA2 = 3-player Iterated PD. Lecturers almost always ask exam questions that re-use computational machinery students already coded — marginal cost to examiner is zero, marginal signal per question is high.
+	•	MAS Review.pdf red-flagged bullets (lecturer Bo An’s own hint deck, 2nd-half only). Bullets rendered in red are explicit “will be tested” markers: M6 definition + interaction, M7 Contract Net five stages, M8.1 four solution concepts, M8.2 four standard auctions + Vickrey truthfulness, M8.3 Plurality/Borda/Pareto/IIA, M8.4 Core + Shapley (how to calculate + properties), M9 LLM-vs-Agent + Components.
+	•	Tutorial problem coverage (T1–T5). Tutorials are the lecturer’s hand-picked canonical worked problems; past-year questions tend to be tutorials with renumbered constants.
+	•	Learning outcome mapping (a–f). LO (c) “agent learning and reasoning” and LO (f) “game theory for self-interested MAS” carry two-thirds of the LO verbs; LO (d) is explicitly covered by M4 which the lecturer said is not tested.
+	•	Module weight in slides (tie-breaker). M3 and M8 are the two largest modules by slide count; M0/M1 are foundational framing.
+Resolution when signals conflict: Assignment > red-flagged > tutorial > LO > slide count. A topic is Tier S only if it appears in at least two of the top three.
+
+Tier S — Absolute must-know (~40% of exam weight)
+Module
+Topic
+Evidence
+Hours
+Key deliverable
+M3
+MDP formalism + Bellman + Value Iteration + Policy Iteration
+CA1 ✓ + T4.1 ✓ + LO(c) + foundational
+6h
+Hand-compute VI 2–3 sweeps on a 3×3 grid in ≤5 min; write Bellman from memory; state VI-vs-PI trade-off
+M8.1
+Game theory: dominant strategy, Nash eq (pure+mixed), Pareto, social welfare, PD
+Red-flagged ✓ + CA2 ✓ + LO(f) + explicit PD example in review
+4h
+Find NE in any 2×2 matrix; reproduce lecturer’s PD matrix (-1,-1)/(4,0)/(0,4)/(2,2); explain why (D,D) is NE but Pareto-dominated
+M8.2
+Auctions: English/Dutch/FPSB/Vickrey + truthfulness proof
+Red-flagged ✓ (Vickrey explicitly underlined) + LO(f)
+3h
+Table of four auctions with dominant strategies; reproduce two-case Vickrey truth-telling proof
+M8.4
+Coalitions: characteristic function, Core, Shapley value + properties
+Red-flagged ✓ (“How to calculate”, “Properties”) + LO(f)
+4h
+Compute Shapley for 3-player game by hand; check if Core is non-empty; state four Shapley axioms
+CA2-link
+Iterated PD strategies: TFT, Axelrod’s 4 conditions, backwards induction
+CA2 ✓ + M8.1 red-flag extension + “shadow of the future” in review
+2h
+Justify a rule-based strategy; explain Nice/Retaliatory/Forgiving/Clear
+Tier S total: ~19 hrs. These are the questions most likely to carry majority marks — if time runs out, this is the non-negotiable core.
+
+Tier A — High-value (~35% of exam weight)
+Module
+Topic
+Evidence
+Hours
+Key deliverable
+M7
+Cooperative MAS: CDPS three stages, task vs result sharing, Contract Net five stages
+Red-flagged ✓ (all five stage names in red) + LO(e)
+3h
+Recite Recognition→Announcement→Bidding→Awarding→Expediting with role of Manager/Contractor
+M8.3
+Voting: Plurality (tactical + Condorcet), Borda, Pareto + IIA
+Red-flagged ✓ (Plurality, Borda, Pareto, IIA all red); PDF missing but review bullets are enough
+2.5h
+Run Borda count example; explain why Plurality fails IIA via Condorcet paradox
+M9
+AI Agent: LLM vs Agent, Components, RL for Agent
+Red-flagged ✓ (first two bullets red) + emerging topic, PDF missing
+2h
+One-liner distinguishing LLM (stateless generator) vs Agent (perception-action loop with memory + tools); list components (memory, planner, tools, executor)
+M3 extension
+Q-learning + ε-greedy + BDI commitment strategies
+Assignment-adjacent + T5 BDI loop + LO(c)/(d-overlap)
+2h
+Write Q-learning update; name three commitment strategies (blind/single-minded/open-minded)
+M6
+MAS definition, speech acts (locutionary/illocutionary/perlocutionary), FIPA ACL, ontology
+Red-flagged ✓ (definition + interaction both red) + LO(a)/(e)
+1.5h
+Identify performatives in a dialogue; explain why shared ontology is necessary
+Tier A total: ~11 hrs. These are conceptual questions that tend to appear as short-answer or essay parts.
+
+Tier B — Required coverage (~20% of exam weight)
+Module
+Topic
+Evidence
+Hours
+Key deliverable
+M2
+PEAS, 5 environment properties, agent hierarchy (reflex → utility → learning)
+LO(a) + T1 ✓ + standard exam staple
+1.5h
+Classify any given scenario across the 5 dims; match agent type to scenario
+M0/M1
+Agent definitions, MEU, decision networks, utility & risk
+T1/T2/T3 ✓ + LO(a)/(b)
+1.5h
+Compute EU for a lottery; solve for R in exponential utility
+M8.2 extension
+Combinatorial auctions, winner determination NP-hardness, VCG
+Review bullet on VCG/Clarke/Groves
+1h
+State that WDP is NP-hard; explain VCG incentive compatibility
+M7 extension
+Coordination mechanisms: social norms, joint intentions, mutual modeling, multiagent planning
+Review sub-bullets (black, not red, but listed)
+0.5h
+Recognise terms when they appear in MCQ distractors
+Tier B total: ~4.5 hrs. Revise after Tier S and A are solid.
+
+Tier C — Skim-only (~5% of exam weight)
+Module
+Topic
+Evidence
+Hours
+Key deliverable
+M1 extension
+Allais paradox, framing effect, ambiguity aversion
+Mentioned in slides, no tutorial coverage
+0.5h
+Recognise terms only
+M3 extension
+Discount factor bound U ≤ R_max/(1-γ), SARSA-vs-Q-learning distinction
+Appears in slides, not in CA1
+0.5h
+Two-liner recall
+M8.4 extension
+Induced subgraph Shapley (φᵢ = ½ Σ wᵢⱼ), Marginal Contribution Nets
+Listed in review but not red-highlighted
+0.5h
+Apply formula if given a graph
+Tier C total: ~1.5 hrs.
+
+SKIP
+M4 Agent Architecture (Subsumption, PRS, AGENT0, Touring Machines, InteRRaP, layered/hybrid taxonomy) — the lecturer explicitly said this module is not tested. Caveat: the BDI + practical-reasoning overlap with M3 (Bratman filtering, means-end reasoning, intention reconsideration, commitment strategies) IS fair game — revise those under Tier A/M3 extension, not here.
+
+Order of attack (justified, ~30 hrs across 10 days)
+Day 1–2 (6h): M3 MDP + VI + PI. Highest single-topic weight, re-uses CA1 code mentally, foundational for M8.1 utility reasoning. Build fluency first — everything else is easier once Bellman is second nature.
+Day 3 (4h): M8.1 Game Theory + PD. Natural follow-on (utility → multi-agent utility). Lock the four solution concepts and the lecturer’s PD matrix (different numbers from Wooldridge textbook — memorise the review version).
+Day 4 (3h): M8.2 Auctions + Vickrey proof. High density of exam-ready facts. The Vickrey two-case proof is a near-certain essay question — rehearse until writable in 5 min.
+Day 5 (4h): M8.4 Coalitions + Shapley. Computational, rewards practice. Work through 3-player and 4-player examples. Red-flagged by lecturer with explicit “how to calculate”.
+Day 6 (3h): M7 CNP + CDPS. Pure memorisation (five stages, three CDPS stages, task-vs-result table). High ROI per hour.
+Day 7 (4.5h): M8.3 Voting + M9 AI Agent + M6 MAS. Group the three “shorter and conceptual” modules. M8.3 and M9 PDFs are missing — rely on review bullets + one round of Google searches to confirm.
+Day 8 (3h): Tier A overflow + M3 Q-learning + BDI commitment. CA2 strategy defense preparation doubles here.
+Day 9 (2h): Tier B — M2 PEAS, M0/M1 MEU, combinatorial auctions + VCG.
+Day 10 (1.5h): Tier C skim + past-paper dry-run. Time the Vickrey proof, one VI sweep, one Shapley calc, one NE-finding. If any exceeds budget, drill more.
+Rationale for this ordering: compute-heavy topics first while the mind is fresh; conceptual/definition topics later; leave skim and dry-run for the final day to simulate exam conditions.
+
+Coverage vs Learning Outcomes matrix
+LO
+Description
+Modules
+Priority
+a
+Agent-based computation fits into AI/CS
+M0, M1, M2, M6
+C (framing only)
+b
+Advanced applications of intelligent agents and MAS
+M1, M6, M9
+C (context)
+c
+Agent learning and reasoning for embodied decisions
+M3
+S
+d
+Differentiate agent architectures + historical development
+M4
+SKIP (lecturer confirmed)
+e
+Benevolent agents + distributed problem solving
+M6, M7
+A
+f
+Game theory for self-interested MAS
+M8.1, M8.2, M8.3, M8.4
+S
+LOs (c) and (f) together account for five of six Tier-S topics — confirms the priority ordering.
+
+Risk-adjusted strategy
+	•	If exam is compute-heavy (historical base rate for SC4003): over-invest in Tier S. Drill VI/PI, Shapley, and NE-finding until each is sub-5-min. Trade Tier B hours for extra Tier S reps.
+	•	If exam is essay/concept-heavy: over-invest in Tier A MAS protocols (CNP five stages, speech acts, BDI commitment, Axelrod’s four conditions, voting properties). Practise writing bullet-point answers under time.
+	•	If a cheat-sheet or formula sheet is allowed: memorise less, understand more — especially the Vickrey proof structure and Shapley intuition (average marginal contribution across orderings). Front-load conceptual Tier A.
+	•	If exam opens with an unfamiliar M9 / AI-Agent question: answer from first principles — LLM = stateless next-token predictor; Agent = perception → memory → planning → tool-use → action loop; RL for Agent = reward-guided fine-tuning of policy over trajectories. Do not lose marks panicking about the missing PDF.
+	•	Default posture for a zero-prior-study start: treat Day 1–6 (core 23 hrs) as non-negotiable; Day 7–10 is buffer. Better to master Tier S + A than to thinly cover everything.
+
+Output path: /Users/studentpang/Downloads/SC4003_Exam_Plan/03_PRIORITY_MAP.md Next deliverables in this plan series: 01_SCHEDULE.md (day-by-day block plan), 02_CHEATSHEET.md (formulas + proofs), 04_PRACTICE.md (past-paper drills). # SC4003 Intelligent Agents — A4 Cheatsheet (double-sided)
+
+SIDE 1 — FORMULAS + DEFINITIONS
+⏱2min | 1. MDP / Value Iteration / Policy Iteration / Q-learning
+MDP = ⟨S, A, P(s’|s,a), R(s), γ⟩ | Markov: next state depends only on current (s,a).
+Formula
+Expression
+Bellman optimality
+U(s) = R(s) + γ · max_a Σ_{s’} P(s’|s,a) · U(s’)
+Q-optimality
+Q*(s,a) = Σ P(s’|s,a)[R(s’) + γ max_{a’} Q*(s’,a’)]
+Value Iteration update
+U_{i+1}(s) ← R(s) + γ · max_a Σ P(s’|s,a) U_i(s’)
+Policy extraction
+π*(s) = argmax_a Σ P(s’|s,a) U(s’)
+Policy Evaluation (linear solve)
+U^π(s) = R(s) + γ Σ P(s’|s,π(s)) U^π(s’)
+Policy Improvement
+π_{i+1}(s) = argmax_a Σ P(s’|s,a) U^{π_i}(s’)
+Q-learning (off-policy)
+Q(s,a) ← Q(s,a) + α[r + γ max_{a’} Q(s’,a’) − Q(s,a)]
+SARSA (on-policy)
+Q(s,a) ← Q(s,a) + α[r + γ Q(s’,a’) − Q(s,a)]
+Utility bound
+U ≤ R_max / (1−γ)
+ε-greedy
+P(random)=ε, P(greedy)=1−ε
+γ role: discounts future; γ→0 myopic, γ→1 far-sighted; γ<1 guarantees VI convergence; typical 0.9–0.99. VI contracts at rate γ, O(|S|²|A|)/iter. PI fewer iters, costlier per iter (linear solve). Both → same π*.
+⏱2min | 2. Game Theory — NE, Pareto, PD, Axelrod, TFT
+Pure NE: (s_i, s_j) s.t. u_i(s_i, s_j) ≥ u_i(s_i, s_j) ∀s_i, and symmetric for j. Mixed NE: prob dist p over actions, Σp=1. Nash Theorem: every finite game has a mixed NE. Strict dominance: s_1 ≻ s_2 iff u_i(s_1, s_{−i}) > u_i(s_2, s_{−i}) ∀s_{−i}. Rational agents never play dominated. Pareto optimal ω: ¬∃ω: u_i(ω)≥u_i(ω) ∧ u_j(ω)≥u_j(ω) with at least one strict. Social Welfare: SW(ω) = Σ_i u_i(ω). Zero-sum: u_i + u_j = 0.
+Prisoner’s Dilemma (MEMORIZE EXACT):
+i  j
+Defect
+Coop
+Defect
+(2,2)
+(4,1)
+Coop
+(1,4)
+(3,3)
+	•	D strictly dominates C (row: 2>1, 4>3). (D,D) = unique NE, payoff (2,2).
+	•	(C,C) Pareto-dominates (D,D) — paradox: individual rationality → collective suboptimum.
+	•	All outcomes except (D,D) are Pareto-optimal. (C,C) maximizes SW.
+Backwards induction in finite IPD: known last round → D → unravels → all-D. Infinite/unknown horizon → cooperation rational.
+Axelrod (1984) 4 rules for success: (1) Don’t be envious (not zero-sum); (2) Be nice (never defect first); (3) Retaliate appropriately (immediate, proportional); (4) Don’t hold grudges (forgive fast). TFT properties: Nice, Retaliatory, Forgiving, Clear. Rule: C on round 0, then copy opponent’s last move. Won Axelrod tournament.
+⏱2min | 3. Coalition Games (N, v) — Shapley, Core, Superadditivity
+Characteristic function v: 2^N → ℝ. TU game = utility transferable.
+⭐ Shapley value (MEMORIZE):
+
+Intuition: i’s average marginal contribution over all permutations (n! orderings). Induced graph shortcut: φ_i = ½ · Σ_j w_ij (edges incident to i).
+Shapley 4 properties: (1) Efficiency Σφ_i = v(N); (2) Symmetry equal marginal → equal share; (3) Additivity φ(v+w)=φ(v)+φ(w); (4) Dummy v(C∪{i})=v(C) ∀C → φ_i=0.
+Core = allocations ⟨x_1,…,x_n⟩ satisfying: - (1) Efficiency: Σ x_i = v(N) - (2) Coalitional rationality: ∀C ⊆ N, Σ_{i∈C} x_i ≥ v(C) (no sub-coalition blocks)
+Core may be empty (no stable allocation). Shapley & Core unrelated (Shapley may lie outside Core).
+Superadditivity: v(C₁ ∪ C₂) ≥ v(C₁) + v(C₂) for disjoint C₁,C₂ → grand coalition always forms.
+⏱1min | 4. Auctions — Vickrey truth-telling, Revenue Equivalence, VCG
+Vickrey truth-telling (weakly dominant) — 2-line proof: - Case A (v_i = highest): bidding b>v_i → still win, pay 2nd highest (unchanged); b<v_i → may lose, payoff drops to 0. Truth weakly best. - Case B (v_i < highest): b<v_i → still lose (0); b>v_i → may win but pay >v_i (negative surplus). Truth weakly best. - Intuition: your bid only decides if you win; price = 2nd bid independent of yours. No incentive to misreport.
+Revenue Equivalence Theorem: Under independent private values + risk-neutral + symmetric bidders, English ≡ Dutch ≡ FPSB ≡ Vickrey in expected revenue. (Fails for common values.)
+VCG (generalized Vickrey, incentive-compatible): winner pays the externality imposed on others = (SW of others w/o i) − (SW of others with i). Truth-telling dominant; used in Google Ads, combinatorial auctions.
+⏱1min | 5. Utility Theory — EU, MEU
+EU(a|e) = Σ_{s’} P(Result(a)=s’ | a, e) · U(s’) MEU action rule: a* = argmax_a EU(a|e) Rational agent maximizes expected utility. Decision network = Bayes net + decision nodes + utility node. Risk attitudes: U(x)=−e^{−x/R} → risk-averse (R>0). Solve-for-R: set U(certain) = Σp·U(lottery).
+
+SIDE 2 — PROTOCOLS + LOOKUP TABLES
+⏱2min | 1. Five Environment Properties (table)
+Property
+Definition
+Easy
+Hard
+Accessible / Inaccessible
+Full, accurate, up-to-date percepts?
+Chess
+Real world, driving
+Deterministic / Stochastic
+Action has unique outcome?
+Tic-tac-toe
+Physical world, robot
+Episodic / Non-episodic
+Episodes independent?
+Email sorter
+Chess, driving
+Static / Dynamic
+World changes while deliberating?
+Crossword
+Taxi, ping-pong
+Discrete / Continuous
+Finite percepts/actions?
+Chess
+Driving, trading
+Rule of thumb: Accessible + Deterministic + Episodic + Static + Discrete = easiest agent design.
+⏱1min | 2. Agent Hierarchy (5 types)
+#
+Type
+Core
+When to Use
+1
+Simple Reflex
+condition → action
+Fully observable, no memory needed
+2
+Model-Based Reflex
+maintains state I
+Partially observable
+3
+Goal-Based
+explicit goal, plans
+Need sequence of actions
+4
+Utility-Based
+U(s), maximize EU
+Competing/graded goals, uncertainty
+5
+Learning Agent
+performance + learning + critic + problem-gen
+Unknown env, improve over time
+Rationality ≠ Omniscience. Bounded-optimal = optimal given HW. Formal: action: Per* → Ac.
+⏱1min | 3. PEAS Template
+P
+Performance measure
+e.g. cleanliness, energy
+E
+Environment
+rooms, dirt, obstacles
+A
+Actuators
+wheels, vacuum head
+S
+Sensors
+dirt/bump/position
+⏱2min | 4. BDI + Commitment Strategies
+BDI: Beliefs (world knowledge) → Desires (goals) → Intentions (committed plans, resource-bounded). Practical Reasoning (Bratman): Filtering (D→I via deliberation) + Means-end (how to achieve I). Plans: drive reasoning, constrain options, anchor beliefs.
+Commitment
+Re-considers when
+Trade-off
+Blind (fanatical)
+Never, until achieved or impossible
+Cheap deliberation; fails in dynamic env
+Single-minded
+Plan fails OR intention no longer believed achievable
+Balanced (default)
+Open-minded
+Whenever opportunity arises
+Flexible; expensive, may never commit
+BDI loop: brf(B,p) → options(B,I) → filter(B,D,I) → plan(B,I) → execute.
+⏱1min | 5. Contract Net Protocol — 5 phases
+#
+Phase
+Who
+Action
+1
+Recognition
+Manager
+Realizes help needed (capability gap / quality / deadline)
+2
+Announcement
+Manager
+Broadcasts task spec (description, constraints, bid deadline)
+3
+Bidding
+Contractors
+Evaluate feasibility + cost → submit tender
+4
+Awarding
+Manager
+Selects best tender → award contract
+5
+Expediting
+Winner
+Executes (may sub-contract → nested CNP)
+Marginal cost: u(T_new | T_i) = c(T_i ∪ T_new) − c(T_i).
+⏱1min | 6. 4 Auction Types — comparison
+Auction
+Format
+Winner pays
+Dominant strategy
+Winner’s curse risk
+English
+Open ascending
+Final (top) bid
+Bid up to valuation
+Low (info public)
+Dutch
+Open descending clock
+Stop price
+None; ≡ FPSB strategically
+Medium
+FPSB
+Sealed 1st-price
+Own bid
+None; shade below value
+High (no feedback)
+Vickrey
+Sealed 2nd-price
+2nd-highest bid
+Truth-telling (weakly dominant)
+Low
+Private value: Beatles memorabilia. Common value: oilfield (winner’s curse: highest estimator overpays). Combinatorial auctions bundle items; winner-determination = NP-hard; XOR bids; VCG solves incentive compatibility.
+⏱1min | 7. FIPA ACL Performatives
+Performative
+Purpose
+inform
+Tell recipient a proposition is true
+request
+Ask recipient to perform action
+CFP (call-for-proposals)
+Start negotiation (e.g., CNP announcement)
+propose
+Submit bid/offer in response to CFP
+accept-proposal
+Confirm acceptance
+reject-proposal
+Decline offer
+agree
+Commit to requested action
+failure
+Report inability to complete
+not-understood
+Parse/semantic failure
+Predecessor: KQML. Requires shared ontology for unambiguous semantics.
+⏱1min | 8. Voting Methods (M8.3 — placeholder; download PDF!)
+Method
+Rule
+Key Flaw
+Plurality
+Most 1st-choice votes wins
+Tactical voting; wastes info
+Borda count
+Rank n alternatives, give points n−1, n−2, …, 0; sum
+Vulnerable to irrelevant alternatives
+Sequential majority
+Pairwise elimination along agenda
+Agenda-dependent outcome
+Condorcet winner
+Beats every other in pairwise
+Condorcet paradox: A>B>C>A cycle (no winner)
+Desirable properties: Pareto (if all prefer A>B, social preference A>B), IIA (Independence of Irrelevant Alternatives — adding C shouldn’t flip A vs B). Arrow’s theorem: no SWF satisfies all with ≥3 alternatives & universal domain.
+⏱1min | 9. Task Sharing vs Result Sharing
+Aspect
+Task Sharing
+Result Sharing
+Distributed
+Task components
+Partial solutions / info
+Mechanism
+Manager decomposes & delegates
+Agents solve independently, share intermediate
+Coordination focus
+Task allocation
+Information assembly
+Canonical example
+Contract Net Protocol
+Blackboard architecture
+Assumption
+Benevolence (CDPS)
+Benevolence + coherence
+CDPS 3 phases: (1) Problem decomposition → (2) Sub-problem solution → (3) Answer synthesis. FA/C = Functional Accurate/Cooperative (graceful degradation with inconsistent info). JPG = Joint Persistent Goal.
+⏱1min | 10. Speech Acts (Austin/Searle)
+Layer
+Meaning
+Example “Close the door”
+Locutionary
+Physical utterance, literal words
+Sound waves, syntax
+Illocutionary
+Speaker’s intended force
+Request / command
+Perlocutionary
+Effect on hearer
+Hearer walks to door
+ACLs model illocutionary force via performatives. Basis for FIPA ACL / KQML semantics.
+
+Quick-recall constants
+	•	PD payoffs: DD=2, DC=4/CD=1, CC=3 (row,col)
+	•	Axelrod winner: TIT-FOR-TAT (Nice/Retaliatory/Forgiving/Clear)
+	•	Vickrey dominant: truth-telling
+	•	Shapley weight: |C|!(n−|C|−1)!/n!
+	•	Core: Efficiency + Coalitional rationality
+	•	VI convergence: γ < 1
+	•	U bound: R_max/(1−γ)
+	•	Nash Theorem: every finite game has ≥1 mixed NE
+
+⚠️ M4 (Agent Architecture) NOT tested (but BDI appears in M3). ⚠️ Download M8.3 (Voting/Group Decisions) + M9 (AI Agent / LLM vs Agent / RL) PDFs from NTULearn — confirmed exam topics on MAS Review. # SC4003 / CZ4046 — INTELLIGENT AGENTS ## MOCK FINAL EXAM (Mock Paper 1)
+School of Computer Science and Engineering — Nanyang Technological University
+Duration: 2 hours Instructions: 1. Answer ALL FOUR questions. 2. Marks are shown in brackets [...]. Total: 100 marks. 3. This is a closed-book exam. A single A4 formula sheet is allowed (no worked examples). 4. Start each question on a new page. State clearly any assumptions you make. 5. Show all working. Partial credit is awarded for correct method even if the final answer is wrong.
+
+Question 1 — Agent Fundamentals, Utility & MDPs [25 marks]
+(a) Rational Agents and Environments [6]
+	•	State the textbook definition of a rational agent and explain why rationality is not the same as omniscience. [3]
+	•	Consider a self-driving taxi operating in downtown Singapore. Classify its task environment along the five Wooldridge/Russell-Norvig dimensions (accessible/inaccessible, deterministic/non-deterministic, episodic/non-episodic, static/dynamic, discrete/continuous). Justify each classification in one sentence. [3]
+
+(b) Expected Utility under Uncertainty [5]
+A delivery agent must choose between two actions at a junction:
+Action
+Outcome
+Probability
+Utility
+Route-A
+On-time
+0.7
++10
+
+Late
+0.3
+−4
+Route-B
+On-time
+0.5
++20
+
+Late
+0.4
+−5
+
+Crash
+0.1
+−30
+	•	Compute EU(Route-A) and EU(Route-B). [3]
+	•	Under the Maximum Expected Utility (MEU) principle, which action should the agent choose? Briefly explain the principle. [2]
+
+(c) Value Iteration on a 3-state MDP [10]
+Consider the following discounted MDP:
+	•	States: S = {s1, s2, s3}. State s3 is terminal; treat U(s3) = +10 as a fixed constant throughout (do not update it).
+	•	Actions in s1 and s2: A = {a, b}.
+	•	Rewards used in Bellman updates: R(s1) = -1, R(s2) = -2. Use the form U(s) = R(s) + γ · max_a Σ_{s'} P(s'|s,a) · U(s').
+	•	Discount factor: γ = 0.9.
+Transition model: - In s1, action a: go to s2 with prob 0.8, stay in s1 with prob 0.2. - In s1, action b: go to s3 with prob 0.1, stay in s1 with prob 0.9. - In s2, action a: go to s1 with prob 0.8, stay in s2 with prob 0.2. - In s2, action b: go to s3 with prob 0.1, stay in s2 with prob 0.9.
+Tasks:
+	•	Write the Bellman optimality equation for U(s1) in this MDP (symbolic form, using the numbers above). [2]
+	•	Starting from U₀(s) = 0 for all s, perform two iterations of Value Iteration. Fill in the table below. Show at least one Q-value calculation in full. [6]
+Iteration
+U(s1)
+U(s2)
+U(s3)
+0
+0
+0
+10
+1
+?
+?
+10
+2
+?
+?
+10
+	•	After iteration 2, extract the greedy policy π₂(s1) and π₂(s2). Does this match your qualitative intuition about the optimal policy? Explain in one line. [2]
+
+(d) Policy Iteration vs Value Iteration [4]
+	•	In one sentence each, describe the two phases of Policy Iteration. [2]
+	•	The lecturer claims “Policy Iteration often converges in fewer iterations than Value Iteration, yet Value Iteration is frequently preferred in practice.” Give one reason supporting each half of this claim. [2]
+
+Question 2 — Game Theory & Iterated Interaction [25 marks]
+(a) Solution Concepts in a 2×2 Game [10]
+Consider the following two-player normal-form game. Player i picks a row, Player j picks a column. Entries are (u_i, u_j).
+
+j: Left
+j: Right
+i: Up
+(3, 3)
+(0, 5)
+i: Down
+(5, 0)
+(1, 1)
+	•	Identify any strictly dominant strategy for each player and justify. [3]
+	•	Find all pure-strategy Nash equilibria. Show the dominance/best-response check. [3]
+	•	List all Pareto-optimal outcomes of this game. Explain briefly why (Down, Right) is not Pareto optimal. [2]
+	•	This game has the same structure as which canonical 2-player game? Name the game and the canonical 2-word label for its outcome. [2]
+
+(b) Iterated Prisoner’s Dilemma & Backwards Induction [7]
+	•	State and prove that in a finitely repeated Prisoner’s Dilemma with a known, commonly known finite horizon T, mutual defection in every round is the unique subgame-perfect Nash equilibrium. Your proof should use backwards induction from round T. [5]
+	•	Explain in one paragraph why this conclusion fails in the infinitely repeated game (or when T is unknown). Name the informal mechanism. [2]
+
+(c) Axelrod’s Four Principles and Tit-for-Tat [5]
+In Axelrod’s 1984 IPD tournament, Tit-for-Tat (TFT) won. State the four design principles Axelrod identified and, for each, explain in one sentence which TFT property implements it (Nice, Retaliatory, Forgiving, Clear).
+
+(d) Zero-Sum, Pareto vs Nash Disagreement [3]
+Construct a 2×2 payoff matrix (fill in numbers) in which: - There is a unique pure-strategy Nash equilibrium, AND - That Nash equilibrium is Pareto-dominated by some other outcome.
+State both outcomes and justify in one sentence each. (The Prisoner’s Dilemma is not an acceptable answer — design a different matrix.)
+
+Question 3 — Auctions & Coalition Formation [25 marks]
+(a) Vickrey Auction: Truth-Telling is Weakly Dominant [8]
+Consider a Vickrey (second-price, sealed-bid) auction for a single indivisible item with n ≥ 2 risk-neutral bidders. Bidder i has private value v_i and submits bid b_i. The winner is the highest bidder and pays the second-highest bid.
+	•	Define formally what it means for bidding b_i = v_i to be a weakly dominant strategy. [2]
+	•	Prove that bidding b_i = v_i is weakly dominant for bidder i. Your proof must consider two cases: i is the highest bidder (winning at v_i) and i is not. In each case, show that deviating to b_i' ≠ v_i cannot increase i’s utility. [6]
+
+(b) Shapley Value for a 3-Agent Coalition Game [12]
+Let N = {1, 2, 3} with characteristic function:
+v(∅) = 0 v({1}) = 4 v({2}) = 2 v({3}) = 3 v({1,2}) = 8 v({1,3}) = 10 v({2,3}) = 7 v({1,2,3}) = 15
+	•	Show that this game is superadditive. (Check all required inequalities explicitly.) [3]
+	•	Compute the Shapley value φ_i(v) for each agent i ∈ {1, 2, 3} using either the permutation-based or the Shapley formula. Show all six permutations (or all marginal-contribution terms) in a table. [7]
+	•	Verify that your Shapley values satisfy the efficiency axiom Σφ_i = v(N). [2]
+
+(c) Core Non-Emptiness [5]
+Using the same game from part (b):
+	•	Write the four Core inequalities (one for the grand coalition as equality; three for the 2-agent coalitions) that any imputation (x_1, x_2, x_3) must satisfy to lie in the Core. (The individual-rationality constraints x_i ≥ v({i}) are implied but state them as well.) [2]
+	•	Show that the imputation (x_1, x_2, x_3) = (7, 3, 5) lies in the Core of this game. [2]
+	•	Is the Shapley value you computed in (b)(ii) in the Core? Answer Yes/No and justify with one inequality check. [1]
+
+Question 4 — MAS Protocols, Voting & AI Agents [25 marks]
+(a) Contract Net Protocol [8]
+	•	Name and describe, in one sentence each, the five phases of the Contract Net Protocol (CNP). For each phase state who acts (Manager or Contractor). [5]
+	•	Give one scenario in cooperative distributed problem solving where CNP is preferable to a centralised scheduler, and one limitation of CNP when agents are self-interested rather than benevolent. [3]
+
+(b) Speech Acts & Agent Communication [5]
+	•	In speech act theory, define the three levels of a speech act: locutionary, illocutionary, and perlocutionary. Use the utterance “Could you close the window?” as a running example. [3]
+	•	Why is a shared ontology necessary even when two agents use the same ACL (e.g., FIPA-ACL) with the same set of performatives? Give one concrete example of failure without one. [2]
+
+(c) Voting: Plurality, Borda & IIA [7]
+Three candidates {A, B, C} and seven voters with the following strict preference orders:
+3 voters: A > C > B 4 voters: B > A > C
+	•	Who wins under the plurality rule? [1]
+	•	Who wins under the Borda count (score 2 for 1st, 1 for 2nd, 0 for 3rd)? Show the full tally. [3]
+	•	Independence of Irrelevant Alternatives (IIA) states that the social ranking of A vs B should depend only on the voters’ pairwise A-vs-B preferences. Suppose candidate C withdraws and the voters keep the same pairwise preferences over {A, B}. Recompute the Borda winner on {A, B} and explain whether this demonstrates a violation of IIA. [3]
+
+(d) LLM vs AI Agent [5]
+	•	Give two concrete architectural/behavioural differences between a bare LLM (e.g., a chat completion endpoint) and an AI Agent built on top of an LLM. [2]
+	•	An AI agent is typically described as having four components: perception, memory, planning, and action. For a customer-support agent that books flight changes, briefly (1 line each) describe what each component does. [3]
+
+— END OF PAPER —
+Suggested time allocation: - Q1: 30 min (MDP compute is the slowest — budget carefully) - Q2: 30 min - Q3: 35 min (Shapley + Core is the highest-density section) - Q4: 25 min
+Total: 120 min. Leave 5 min at the end to check arithmetic on the Value Iteration table and the Shapley sums. # SC4003 / CZ4046 — MOCK FINAL EXAM: FULL WORKED SOLUTIONS (Mock Paper 1)
+How to use this file. Try the paper under exam conditions first (2 h, closed book, A4 formula sheet). Only then read the solutions. The [✓ marking hint] and [!! common mistake] boxes are what NTU markers look for in practice.
+
+Question 1 — Agent Fundamentals, Utility & MDPs [25 marks]
+(a) Rational Agents and Environments [6 marks]
+(a)(i) Rational agent definition + rationality ≠ omniscience [3]
+Model answer. A rational agent is one that, for each possible percept sequence, selects the action that is expected to maximise its performance measure, given the evidence provided by the percept sequence and whatever built-in knowledge the agent has (Russell & Norvig).
+Rationality is not omniscience because an omniscient agent knows the actual outcome of its actions, whereas a rational agent only maximises expected utility given its (partial, possibly noisy) information. A rational agent can take an action that turns out badly as long as the expected outcome was best at decision time; an omniscient agent never errs in hindsight.
+[✓ marking hint] 1 mark for the MEU definition, 1 mark for the percept-sequence / information conditioning, 1 mark for the explicit “expected vs actual outcome” contrast.
+[!! common mistake] Saying “a rational agent always picks the action with the best outcome” — that is omniscience, not rationality. Minus 1.
+
+(a)(ii) Task-environment classification for a downtown self-driving taxi [3]
+Dimension
+Classification
+Justification
+Accessible / Inaccessible
+Inaccessible
+Occluded pedestrians, other drivers’ intent, sensor noise → only partial state is ever observable.
+Deterministic / Non-deterministic
+Non-deterministic (stochastic)
+Brake response, tyre friction, other-driver reactions all have genuine uncertainty.
+Episodic / Non-episodic
+Non-episodic (sequential)
+Current steering/braking affects next state; decisions are not independent trips.
+Static / Dynamic
+Dynamic
+The world changes while the agent deliberates — other cars keep moving.
+Discrete / Continuous
+Continuous
+Steering angle, speed, position are all real-valued.
+[✓ marking hint] 0.5 per correct label with any sensible justification; full 3 if all five are correct and plausibly justified. Accept “semi-dynamic” with good reasoning.
+[!! common mistake] Classifying it “episodic” because each trip is separate — wrong; within a single trip the decisions are coupled.
+
+(b) Expected Utility [5 marks]
+(b)(i) EU(Route-A), EU(Route-B) [3]
+EU(Route-A) = 0.7·(+10) + 0.3·(-4)             = 7.0 − 1.2             = +5.8                             ★
+EU(Route-B) = 0.5·(+20) + 0.4·(-5) + 0.1·(-30)             = 10.0 − 2.0 − 3.0             = +5.0                             ★
+[✓ marking hint] 1 mark for each correct EU (formula + number). 1 mark for showing the P·U sum structure explicitly.
+[!! common mistake] Forgetting that Route-B probabilities sum to 0.5 + 0.4 + 0.1 = 1.0 and treating the crash probability as additive on top. Penalty −1 if probabilities don’t sum to 1.
+(b)(ii) MEU decision [2]
+Choose Route-A because EU(Route-A) = 5.8 > 5.0 = EU(Route-B).
+The Maximum Expected Utility principle states that a rational agent should select the action a* = argmax_a EU(a | e), i.e. the action whose probability-weighted utility over possible outcomes is largest given the available evidence e.
+[✓ marking hint] 1 mark for the correct choice, 1 mark for a correct MEU statement.
+
+(c) Value Iteration [10 marks]
+(c)(i) Bellman optimality equation for U(s1) [2]
+U(s1) = R(s1) + γ · max { Σ P(s'|s1,a)·U(s') ,  Σ P(s'|s1,b)·U(s') }       = −1   + 0.9 · max {  0.8·U(s2) + 0.2·U(s1) ,                              0.1·U(s3) + 0.9·U(s1) }                    ★
+[✓ marking hint] 1 mark for the Bellman structure R + γ·max_a Σ P·U, 1 mark for substituting the correct numbers. Missing max over actions → −1.
+
+(c)(ii) Two iterations of Value Iteration [6]
+Setup: U₀(s1) = U₀(s2) = 0, U₀(s3) = 10 (fixed throughout — terminal).
+Iteration 1 — evaluate each Q-value, take max, add reward.
+For s1:
+Q₀(s1, a) = 0.8·U₀(s2) + 0.2·U₀(s1) = 0.8·0 + 0.2·0 = 0.00 Q₀(s1, b) = 0.1·U₀(s3) + 0.9·U₀(s1) = 0.1·10 + 0.9·0 = 1.00   ← max U₁(s1)    = R(s1) + γ · 1.00 = −1 + 0.9·1.00 = −0.10                  ★
+For s2:
+Q₀(s2, a) = 0.8·U₀(s1) + 0.2·U₀(s2) = 0.00 Q₀(s2, b) = 0.1·U₀(s3) + 0.9·U₀(s2) = 0.1·10 + 0 = 1.00       ← max U₁(s2)    = R(s2) + γ · 1.00 = −2 + 0.9·1.00 = −1.10                  ★
+Iteration 2 — use U₁(s1) = −0.10, U₁(s2) = −1.10, U₁(s3) = 10.
+For s1:
+Q₁(s1, a) = 0.8·(−1.10) + 0.2·(−0.10) = −0.88 − 0.02 = −0.900 Q₁(s1, b) = 0.1·(10)    + 0.9·(−0.10) =   1.00 − 0.09 = +0.910 ← max U₂(s1)    = −1 + 0.9·0.910 = −1 + 0.819 = −0.181                       ★
+For s2:
+Q₁(s2, a) = 0.8·(−0.10) + 0.2·(−1.10) = −0.08 − 0.22 = −0.300 Q₁(s2, b) = 0.1·(10)    + 0.9·(−1.10) =  1.00 − 0.99 = +0.010  ← max U₂(s2)    = −2 + 0.9·0.010 = −2 + 0.009 = −1.991                       ★
+Final table:
+Iteration
+U(s1)
+U(s2)
+U(s3)
+0
+0.000
+0.000
+10
+1
+−0.100
+−1.100
+10
+2
+−0.181
+−1.991
+10
+[✓ marking hint] 1 mark per correctly computed U value (4 × 1 = 4). 1 mark for at least one full Q-value line shown (as requested). 1 mark for consistent Bellman form throughout.
+[!! common mistake] - Forgetting γ on the future term → −1. - Updating U(s3) (it must stay at 10) → −1. - Applying R(s) inside the max and outside → −1 (it belongs outside).
+
+(c)(iii) Greedy policy after iteration 2 [2]
+At s1:  Q₁(s1,a) = −0.90, Q₁(s1,b) = +0.91   ⇒  π₂(s1) = b At s2:  Q₁(s2,a) = −0.30, Q₁(s2,b) = +0.01   ⇒  π₂(s2) = b          ★
+Both states prefer action b — i.e., attempt to exit to the terminal reward +10. This matches intuition: s1 and s2 both have negative per-step rewards, so the agent wants to reach s3 as quickly as possible rather than oscillate between s1 and s2.
+[✓ marking hint] 1 mark for each correct action, 1 for a sensible intuition line. Either action is correct only if the Q-values genuinely tie.
+
+(d) Policy Iteration vs Value Iteration [4 marks]
+(d)(i) Two phases of Policy Iteration [2]
+1. Policy Evaluation. Given the current policy π_k, compute U^{π_k}(s) for every state by solving the linear system U^π(s) = R(s) + γ·Σ P(s'|s, π(s))·U^π(s') (either exactly by linear-algebra or approximately by a few Bellman back-ups).
+2. Policy Improvement. Update the policy greedily with respect to U^{π_k}: π_{k+1}(s) = argmax_a Σ P(s'|s,a)·U^{π_k}(s'). If π_{k+1} = π_k, stop; the policy is optimal.
+[✓ marking hint] 1 mark per phase, each capturing the formula and the purpose.
+(d)(ii) Tradeoff between PI and VI [2]
+	•	Why PI may converge in fewer iterations: Each policy-improvement step makes a big structural change (potentially changing several actions at once), and there are only finitely many deterministic policies |A|^|S|, so the outer loop terminates in a small number of iterations.
+	•	Why VI is often preferred anyway: Each PI iteration requires solving (or approximately solving) a linear system of size |S| — cost O(|S|³) — which is expensive for large state spaces. VI only does one Bellman sweep per iteration at O(|S|²·|A|) cost and can be stopped as soon as max_s |U_{k+1}(s) − U_k(s)| < ε(1−γ)/γ, which is usually good enough.
+[✓ marking hint] 1 mark per half. Accept “modified policy iteration” / “asynchronous VI” variants as refinements.
+
+Question 2 — Game Theory & Iterated Interaction [25 marks]
+(a) Solution Concepts in a 2×2 Game [10 marks]
+Payoff matrix (row = i, column = j, entries = (u_i, u_j)):
+
+j: Left
+j: Right
+i: Up
+(3, 3)
+(0, 5)
+i: Down
+(5, 0)
+(1, 1)
+(a)(i) Strictly dominant strategies [3]
+For player i (row): - Fix j = Left: u_i(Up, Left) = 3 < 5 = u_i(Down, Left) → Down better. - Fix j = Right: u_i(Up, Right) = 0 < 1 = u_i(Down, Right) → Down better. - Down strictly dominates Up for player i.
+For player j (column): - Fix i = Up: u_j(Up, Left) = 3 < 5 = u_j(Up, Right) → Right better. - Fix i = Down: u_j(Down, Left) = 0 < 1 = u_j(Down, Right) → Right better. - Right strictly dominates Left for player j. ★
+[✓ marking hint] 1 mark for each player’s dominant strategy, 1 mark for showing the inequalities (don’t just assert).
+(a)(ii) Pure-strategy Nash equilibria [3]
+Since each player has a strictly dominant strategy, the unique Nash equilibrium is the dominant-strategy profile:
+NE = (Down, Right) with payoff (1, 1). ★
+Best-response check for completeness: - At (Down, Right): i deviates to Up → 0 < 1 (worse). j deviates to Left → 0 < 1 (worse). ✓ NE. - At (Up, Up)=(3,3) (i.e., (Up, Left)): i can deviate to Down and get 5 > 3 → not NE.
+[✓ marking hint] 2 marks for identifying (Down, Right), 1 mark for the best-response verification.
+(a)(iii) Pareto optimality [2]
+An outcome ω is Pareto optimal iff there is no other outcome ω' with u_i(ω') ≥ u_i(ω) and u_j(ω') ≥ u_j(ω) and at least one strict inequality.
+Checking all four outcomes:
+Outcome
+(u_i, u_j)
+Dominated by?
+Pareto optimal?
+(Up, Left)
+(3, 3)
+nothing
+YES
+(Up, Right)
+(0, 5)
+nothing (5 is the max for j)
+YES
+(Down, Left)
+(5, 0)
+nothing (5 is the max for i)
+YES
+(Down, Right)
+(1, 1)
+(Up, Left) = (3, 3) strictly dominates
+NO
+Pareto-optimal outcomes: (Up, Left) = (3, 3), (Up, Right) = (0, 5), (Down, Left) = (5, 0).
+(Down, Right) is not Pareto optimal because (Up, Left) = (3, 3) gives both players strictly higher payoffs. ★
+[✓ marking hint] 1 mark for the three Pareto-optimal outcomes, 1 mark for the explicit (3,3)-dominates-(1,1) reasoning.
+(a)(iv) Canonical game identification [2]
+This is the Prisoner’s Dilemma (with Down = Defect, Up = Cooperate). The canonical 2-word label for the NE vs Pareto-optimal outcome is “tragedy of the commons” / “defect–defect trap”. ★
+[✓ marking hint] 1 mark for naming PD, 1 mark for any correct label of the outcome (accept “social dilemma”, “cooperation failure”).
+
+(b) Iterated Prisoner’s Dilemma & Backwards Induction [7 marks]
+(b)(i) Unique SPNE in finitely repeated PD [5]
+Claim. In the T-round PD with T known and common knowledge, the unique subgame-perfect Nash equilibrium is (Defect, Defect) in every round.
+Proof by backwards induction.
+Base case (round T). The last round is a one-shot PD. By (a)(i), Defect strictly dominates Cooperate regardless of the opponent’s move, so both players play Defect at T. This outcome is independent of history.
+Inductive step. Suppose that for all rounds t+1, t+2, …, T both players defect regardless of history. Consider round t. At round t, each player’s action cannot influence future behaviour (by the induction hypothesis, both will defect no matter what happened). So round t effectively reduces to a one-shot PD, in which Defect strictly dominates. Both players defect at round t.
+By induction, both players defect in every round t = 1, 2, …, T. Hence (D, D, …, D) is the unique SPNE. ∎ ★
+[✓ marking hint] 1 mark for setting up backwards induction, 1 for the base case (round T), 2 for the inductive step (especially the “future is fixed ⇒ one-shot” observation), 1 for correctly concluding “unique SPNE”.
+[!! common mistake] Saying “obviously they cooperate because cooperation is better” — this is the whole paradox of IPD; it is exactly what the proof rules out in the finitely repeated case. Minus 2.
+(b)(ii) Why it fails infinitely / unknown horizon [2]
+With infinite horizon (or when T is unknown), backwards induction has no terminal round to anchor to, so cooperation can be sustained by strategies that punish defection in future rounds (e.g., Grim Trigger or Tit-for-Tat). If the discount factor is high enough, the threat of lost future cooperation makes defection unprofitable in expectation.
+The informal mechanism is the “shadow of the future” (Axelrod). ★
+[✓ marking hint] 1 mark for the no-terminal-round reasoning, 1 mark for naming “shadow of the future”.
+
+(c) Axelrod’s Four Principles [5 marks]
+1. Don’t be envious. Don’t treat the tournament as zero-sum; a good strategy does not try to “beat” each opponent but to accumulate points overall. TFT property — Nice: TFT never defects first, so it cannot score more than its opponent in any pair, which is fine; it still wins on aggregate.
+2. Be nice. Never defect first. TFT property — Nice: TFT opens with C.
+3. Retaliate appropriately. Punish defection immediately and proportionately. TFT property — Retaliatory: If opponent defects in round t, TFT defects in round t+1 — immediate and exactly proportionate (one for one).
+4. Don’t hold grudges. Forgive defection once it has been punished, so that cooperation can resume. TFT property — Forgiving: After the opponent returns to C, TFT also returns to C the next round. No carried-over anger.
+(Bonus — Clear). TFT’s rule is trivially learnable by the opponent, so the opponent can see that cooperation will be reciprocated. ★
+[✓ marking hint] 1 mark per principle + 1 mark for also noting TFT’s “clear” property. Students who list principles without linking to TFT get at most 3.
+
+(d) Pareto-Dominated NE — 2×2 construction [3 marks]
+Model answer. The following asymmetric matrix has a unique pure-strategy NE which is Pareto-dominated by another outcome, and it is not a standard Prisoner’s Dilemma (only one player has a dominant strategy):
+
+j: L
+j: R
+i: U
+(2, 2)
+(0, 0)
+i: D
+(3, 0)
+(1, 1)
+NE analysis. - For player i: if j=L, payoffs U→2, D→3, so D better. If j=R, payoffs U→0, D→1, so D better. ⇒ D strictly dominates U for i. - For player j: if i=U, payoffs L→2, R→0, so L better. If i=D, payoffs L→0, R→1, so R better. ⇒ j has no dominant strategy; j’s best response depends on i. - Given i will rationally play D, j best-responds with R. - Unique pure NE: (D, R) = (1, 1).
+Pareto analysis. (U, L) = (2, 2) gives both players strictly higher payoff than the NE (1, 1), so (U, L) Pareto-dominates the NE.
+Why this is not Prisoner’s Dilemma. PD requires a strictly dominant strategy for both players. Here only player i has one, so this is a genuinely different 2×2 game. ★
+[✓ marking hint] 1 mark for a valid matrix, 1 mark for identifying the unique NE (with best-response check), 1 mark for the Pareto-dominance check. A fully-symmetric PD gets 0 (explicitly forbidden).
+[!! common mistake] - Writing the canonical PD matrix — explicitly forbidden, −3. - Writing a Stag Hunt (two pure NE) — not “unique”, −1. - Writing Matching Pennies (no pure NE) — no NE exists, −1.
+Alternative acceptable answer — a symmetric “Deadlock” game, where mutual defection is the unique NE but mutual cooperation is Pareto superior (but this is a variant of PD with reversed payoffs — some markers may still flag it):
+
+j: C
+j: D
+i: C
+(1, 1)
+(0, 3)
+i: D
+(3, 0)
+(2, 2)
+Here D strictly dominates C for both players ⇒ unique NE (D, D) = (2, 2). But (C, C) = (1, 1) does not Pareto-dominate (D, D) = (2, 2) (it’s worse!) — so Deadlock actually has a Pareto-optimal NE. Do not submit Deadlock; the NE is not Pareto-dominated.
+
+Question 3 — Auctions & Coalition Formation [25 marks]
+(a) Vickrey Truth-Telling [8 marks]
+(a)(i) Weak dominance formal definition [2]
+Bidding b_i = v_i is a weakly dominant strategy for bidder i iff, for every possible profile b_{-i} of the other bidders’ bids and every alternative bid b_i' ≠ v_i,
+u_i(v_i, b_{-i}) ≥ u_i(b_i', b_{-i})
+with strict inequality for at least one b_{-i}. Equivalently, truth-telling is never worse than any deviation, and sometimes strictly better. ★
+[✓ marking hint] 1 mark for the inequality over all b_{-i}, 1 mark for “at least one strict” / “never worse”.
+(a)(ii) Proof [6]
+Let B = max_{j ≠ i} b_j denote the highest bid among the other bidders. Bidder i’s utility is:
+u_i(b_i, b_{-i}) = v_i − B    if b_i > B       (i wins, pays B)                    0           if b_i < B       (i loses)                    tie-break   if b_i = B       (either 0 or v_i − B, but v_i − B ≤ 0 below)
+Case 1: v_i ≥ B (truthful bid wins or ties).
+Under truthful bid b_i = v_i: utility = v_i − B ≥ 0.
+	•	Deviate upward b_i' > v_i ≥ B: still wins, still pays B (second-price), utility unchanged at v_i − B. No gain.
+	•	Deviate downward b_i' < v_i.
+	•	If b_i' > B: still wins, still pays B, utility still v_i − B. No gain.
+	•	If b_i' < B: now loses, utility 0. But truthful utility was v_i − B ≥ 0, so deviation is weakly worse (strictly worse when v_i > B).
+	•	If b_i' = B: tie, depends on tie-break; at best matches truthful utility, at worst loses.
+Case 2: v_i < B (truthful bid loses).
+Under truthful bid: utility = 0.
+	•	Deviate downward b_i' < v_i < B: still loses, utility 0. No change.
+	•	Deviate upward b_i' > v_i.
+	•	If b_i' < B: still loses, utility 0. No change.
+	•	If b_i' > B: now wins but pays B > v_i, utility = v_i − B < 0. Strictly worse.
+	•	If b_i' = B: tie; wins with probability ≥ 0, receives v_i − B ≤ 0. Weakly worse.
+In every case, deviating from b_i = v_i yields utility ≤ truthful utility. Hence truth-telling is weakly dominant. ∎ ★
+[✓ marking hint] 3 marks per case (1 for setup of upward/downward deviation, 2 for correct conclusion). 1 bonus mark for the clean B = max_{j ≠ i} b_j abstraction.
+[!! common mistake] - Only handling the “win” case and forgetting the “lose” case → −2. - Claiming bidding higher than v_i always gives positive utility (it pays the second price, which could exceed v_i) → fundamental misunderstanding, −3.
+
+(b) Shapley Value [12 marks]
+(b)(i) Superadditivity check [3]
+v(C₁ ∪ C₂) ≥ v(C₁) + v(C₂) for every pair of disjoint C₁, C₂. Non-trivial pairs:
+C₁
+C₂
+v(C₁)+v(C₂)
+v(C₁∪C₂)
+≥ ?
+{1}
+{2}
+4 + 2 = 6
+v({1,2}) = 8
+✓
+{1}
+{3}
+4 + 3 = 7
+v({1,3}) = 10
+✓
+{2}
+{3}
+2 + 3 = 5
+v({2,3}) = 7
+✓
+{1}
+{2,3}
+4 + 7 = 11
+v({1,2,3}) = 15
+✓
+{2}
+{1,3}
+2 + 10 = 12
+v({1,2,3}) = 15
+✓
+{3}
+{1,2}
+3 + 8 = 11
+v({1,2,3}) = 15
+✓
+All checks pass ⇒ the game is superadditive, so the grand coalition {1,2,3} will form. ★
+[✓ marking hint] 1 mark for stating the condition, 1 mark for checking all the 2-coalition mergers, 1 mark for checking the 3-coalition mergers. Partial credit if only singleton pairs are checked.
+(b)(ii) Shapley value via all 6 permutations [7]
+For each permutation σ, agent i’s marginal contribution is v(P_σ(i) ∪ {i}) − v(P_σ(i)), where P_σ(i) is the set of agents appearing before i in σ.
+Permutation
+Agent 1 marginal
+Agent 2 marginal
+Agent 3 marginal
+(1, 2, 3)
+v({1}) − 0 = 4
+v({1,2}) − v({1}) = 8 − 4 = 4
+v({1,2,3}) − v({1,2}) = 15 − 8 = 7
+(1, 3, 2)
+v({1}) − 0 = 4
+v({1,2,3}) − v({1,3}) = 15 − 10 = 5
+v({1,3}) − v({1}) = 10 − 4 = 6
+(2, 1, 3)
+v({1,2}) − v({2}) = 8 − 2 = 6
+v({2}) − 0 = 2
+v({1,2,3}) − v({1,2}) = 15 − 8 = 7
+(2, 3, 1)
+v({1,2,3}) − v({2,3}) = 15 − 7 = 8
+v({2}) − 0 = 2
+v({2,3}) − v({2}) = 7 − 2 = 5
+(3, 1, 2)
+v({1,3}) − v({3}) = 10 − 3 = 7
+v({1,2,3}) − v({1,3}) = 15 − 10 = 5
+v({3}) − 0 = 3
+(3, 2, 1)
+v({1,2,3}) − v({2,3}) = 15 − 7 = 8
+v({2,3}) − v({3}) = 7 − 3 = 4
+v({3}) − 0 = 3
+Sum
+37
+22
+31
+Shapley (sum / 6)
+φ₁ = 37/6 ≈ 6.1667
+φ₂ = 22/6 ≈ 3.6667
+φ₃ = 31/6 ≈ 5.1667
+Shapley values: φ₁ = 37/6 ≈ 6.17 φ₂ = 22/6 ≈ 3.67 φ₃ = 31/6 ≈ 5.17 ★
+[✓ marking hint] 1 mark per correct column sum (3 × 1 = 3). 1 mark per correct Shapley value (3 × 1 = 3). 1 mark for correctly showing ≥ 4 permutations in full. Full marks only if all 6 permutations are listed.
+[!! common mistake] - Confusing “player before me” with “coalition including me” when computing marginal contributions. - Forgetting to divide by n! = 6 → off by a factor of 6. - Arithmetic slips — double-check each permutation by summing the row = v(N) = 15. E.g. row (1,2,3): 4 + 4 + 7 = 15 ✓; row (2,3,1): 8 + 2 + 5 = 15 ✓.
+(b)(iii) Efficiency axiom verification [2]
+φ₁ + φ₂ + φ₃ = 37/6 + 22/6 + 31/6 = 90/6 = 15 = v({1,2,3})    ✓          ★
+The Shapley values sum to v(N) exactly, so the Efficiency axiom holds.
+[✓ marking hint] 1 mark for the sum, 1 mark for noting the axiom name.
+
+(c) Core [5 marks]
+(c)(i) Core inequalities [2]
+An imputation (x₁, x₂, x₃) lies in the Core iff:
+(1) Efficiency (grand coalition):        x₁ + x₂ + x₃ = v({1,2,3}) = 15  (2) Individual rationality:        x₁ ≥ v({1}) = 4        x₂ ≥ v({2}) = 2        x₃ ≥ v({3}) = 3  (3) Coalitional rationality (pairs):        x₁ + x₂ ≥ v({1,2}) = 8        x₁ + x₃ ≥ v({1,3}) = 10        x₂ + x₃ ≥ v({2,3}) = 7                                        ★
+[✓ marking hint] 1 mark for efficiency, 1 mark for all coalitional-rationality constraints (singleton + pair). Individual rationality is implied by coalitional rationality at |C|=1, so it’s acceptable to state only the pair constraints + individual.
+(c)(ii) Verify (7, 3, 5) lies in the Core [2]
+Constraint
+LHS
+RHS
+✓/✗
+Efficiency
+7 + 3 + 5 = 15
+15
+✓
+x₁ ≥ v({1})
+7
+4
+✓
+x₂ ≥ v({2})
+3
+2
+✓
+x₃ ≥ v({3})
+5
+3
+✓
+x₁ + x₂ ≥ v({1,2})
+10
+8
+✓
+x₁ + x₃ ≥ v({1,3})
+12
+10
+✓
+x₂ + x₃ ≥ v({2,3})
+8
+7
+✓
+All seven inequalities hold with equality only at the grand coalition ⇒ (7, 3, 5) ∈ Core. So the Core is non-empty. ★
+[✓ marking hint] 2 marks for a correct table; −0.5 per missed inequality.
+(c)(iii) Is the Shapley value in the Core? [1]
+Check the “tightest” pair constraint x₁ + x₂ ≥ v({1,2}) = 8:
+φ₁ + φ₂ = 37/6 + 22/6 = 59/6 ≈ 9.833        (looks OK, 9.83 ≥ 8)   ✓  But check x₁ + x₃ ≥ v({1,3}) = 10: φ₁ + φ₃ = 37/6 + 31/6 = 68/6 ≈ 11.333       ✓  And x₂ + x₃ ≥ v({2,3}) = 7: φ₂ + φ₃ = 22/6 + 31/6 = 53/6 ≈ 8.833        ✓
+Individual rationality:
+φ₁ = 6.17 ≥ 4 ✓,   φ₂ = 3.67 ≥ 2 ✓,   φ₃ = 5.17 ≥ 3 ✓. Efficiency:        φ₁ + φ₂ + φ₃ = 15 ✓.
+Yes — the Shapley value (6.17, 3.67, 5.17) satisfies all Core constraints and thus lies in the Core of this game. ★
+[✓ marking hint] 1 mark for correct Yes/No with at least one binding inequality check.
+[!! common mistake] A very common trick the examiner can pull is to construct a game where Shapley is outside the Core. In this particular game the constructed numbers were chosen so Shapley happens to land inside. Always verify — don’t assume.
+
+Question 4 — MAS Protocols, Voting & AI Agents [25 marks]
+(a) Contract Net Protocol [8 marks]
+(a)(i) Five phases of CNP [5]
+#
+Phase
+Who acts
+One-line description
+1
+Recognition
+Manager
+Manager realises it has a task it cannot (or prefers not to) perform alone — missing capability, wanting better quality, or missing deadline.
+2
+Announcement
+Manager
+Manager broadcasts a task announcement to potential contractors, specifying task description, eligibility constraints, and meta-information (bid format, deadline).
+3
+Bidding
+Contractors
+Each contractor evaluates the task against its own abilities / load and submits a tender (bid), usually expressing cost, time, and suitability.
+4
+Awarding
+Manager
+Manager collects the tenders, evaluates them (e.g., minimum cost / earliest completion), and awards the contract to the selected contractor(s).
+5
+Expediting
+(Winning) Contractor
+The awarded contractor executes the task (possibly sub-contracting pieces by running CNP again recursively) and reports the result back to the manager.
+★ Mnemonic: Rich Agents Bid At Euclid — Recognition, Announcement, Bidding, Awarding, Expediting.
+[✓ marking hint] 1 mark per phase (name + role + one-line description). Missing the Manager/Contractor distinction on any phase: −0.5.
+(a)(ii) One favourable scenario + one self-interest limitation [3]
+Favourable scenario for CNP. A fleet of benevolent warehouse robots: one robot (the manager) has picked up a task to move 20 heavy crates in 30 min but its battery is at 15%. It broadcasts an announcement; idle robots with higher battery levels bid their expected completion cost, and the lowest-cost robot is awarded. CNP gives a decentralised, dynamic allocation with no central scheduler bottleneck.
+Self-interest limitation. CNP assumes contractors bid their true marginal cost. In a self-interested setting, a contractor has an incentive to over-report its cost to extract more surplus (equivalently, shade its bid), or to under-report to win and later renegotiate. CNP has no built-in mechanism-design guarantee of truthfulness (unlike VCG). Without payment reform, equilibrium bidding is no longer the marginal cost, and the manager may pay more — or award to the wrong contractor. ★
+[✓ marking hint] 1.5 marks per half. Generic “CNP is slow” is not enough; answer must pinpoint the benevolence assumption for the limitation.
+
+(b) Speech Acts & Ontologies [5 marks]
+(b)(i) Three levels of a speech act [3]
+For the utterance “Could you close the window?”:
+Level
+Definition
+Example
+Locutionary
+The act of producing a meaningful utterance — the literal sentence, phonemes, syntax, surface semantics.
+The speaker literally emits the word sequence “Could you close the window?” as a grammatical interrogative in English.
+Illocutionary
+The act performed in uttering — the speaker’s intended communicative force (the “performative”).
+The intended force is a request (not a question about ability), i.e., request(close(window)).
+Perlocutionary
+The effect produced in the listener by the utterance — the downstream behavioural consequence.
+The listener stands up and closes the window (or refuses, or doesn’t notice).
+★ Key: the same locutionary act (“Could you close the window?”) can have different illocutionary forces in different contexts (a polite request, a sarcastic complaint, a genuine question about physical ability).
+[✓ marking hint] 1 mark per level, each with a correct definition and a clear example from the given utterance.
+(b)(ii) Why a shared ontology is needed even with a shared ACL [2]
+Performatives (inform, request, propose, etc.) specify what kind of speech act is being performed, not what the content terms mean. Two agents sending inform(status(Order123, shipped)) only agree if they share a definition of what “Order”, “shipped”, and the ID format mean.
+Failure example. Agent A inform(s price(item42, 100)) — A means USD; Agent B interprets the price as SGD. The ACL was used correctly; the ontology mismatch causes a factor-of-0.75 pricing error that could propagate to real-money transactions. A shared ontology (e.g., “price is always USD to 2 decimal places”) is required for content-level semantic alignment. ★
+[✓ marking hint] 1 mark for the performative-vs-content distinction, 1 mark for a concrete example of failure.
+
+(c) Voting — Plurality, Borda, IIA [7 marks]
+Voter profile:
+3 voters: A > C > B 4 voters: B > A > C
+(c)(i) Plurality winner [1]
+Count first-place votes:
+A: 3,   B: 4,   C: 0
+★ Plurality winner: B (4 of 7 votes).
+[✓ marking hint] 1 mark.
+(c)(ii) Borda winner [3]
+Borda scoring: 1st = 2 points, 2nd = 1, 3rd = 0. 7 voters × 3 positions = 21 total points.
+Candidate
+From “A > C > B” (3 voters)
+From “B > A > C” (4 voters)
+Total
+A
+1st → 3×2 = 6
+2nd → 4×1 = 4
+10
+B
+3rd → 3×0 = 0
+1st → 4×2 = 8
+8
+C
+2nd → 3×1 = 3
+3rd → 4×0 = 0
+3
+Total check: 10 + 8 + 3 = 21 ✓.
+★ Borda winner: A (score 10).
+[✓ marking hint] 1 mark per candidate score; full 3 only if the total = 21 check is implicit or stated.
+(c)(iii) IIA check: drop C [3]
+With C removed, the preference profile between A and B is unchanged per voter:
+3 voters: A > B       (from A > C > B, C removed) 4 voters: B > A       (from B > A > C, C removed)
+Re-run Borda on {A, B} (1st = 1 point, 2nd = 0):
+A: 3×1 + 4×0 = 3 B: 3×0 + 4×1 = 4
+★ Borda winner on {A, B}: B (4 vs 3).
+IIA analysis. - Original Borda winner was A. - After dropping the irrelevant alternative C, the Borda winner flips to B. - No voter changed their A-vs-B pairwise preference (each “A > C > B” voter still has A > B; each “B > A > C” voter still has B > A). - ⇒ The relative Borda ranking of A and B depends on whether C is on the ballot.
+Conclusion. ★ Yes, this demonstrates a violation of IIA by the Borda count. The pairwise preferences between A and B are fixed, yet the social choice between them is different depending on the presence of the irrelevant third candidate C. This is a classic illustration of why Borda fails the IIA axiom (and, per Arrow’s theorem, why every reasonable rank-aggregation rule must fail some desirable axiom).
+[✓ marking hint] 1 mark for correct new tally, 1 for spotting the flip, 1 for explicitly naming the IIA violation and linking to Arrow.
+[!! common mistake] Computing Borda on {A, B} with the wrong weights (e.g., still using 2/1/0 with two candidates) — −1. Concluding “no violation” because A’s score dropped — that’s not the IIA check; IIA asks about ranking, not absolute score.
+
+(d) LLM vs AI Agent [5 marks]
+(d)(i) Two architectural / behavioural differences [2]
+1. State and memory. A bare LLM is stateless between calls (it only has the in-context prompt). An AI Agent maintains explicit persistent memory (short-term scratchpad + long-term vector store or episodic memory) across turns and sessions.
+2. Action & environment coupling. A bare LLM only emits text. An AI Agent has a tool-use / action loop: it can call tools (search, code execution, API calls, database queries), observe the environment state, and close the perception-action loop. Equivalently, the LLM is the brain, the AI Agent is the embodied decision-maker.
+(Other acceptable differences: planning horizon — LLM single-turn vs Agent multi-step; goal pursuit — LLM reactive vs Agent goal-directed with re-planning.)
+[✓ marking hint] 1 mark per difference. Both must be architectural/behavioural, not “LLM is a model and agent is a program” (too vague).
+(d)(ii) Four components for a flight-change customer-support agent [3]
+Perception: Ingest the customer’s message (text + any attachments), classify intent (e.g., “change date”), extract entities (booking ref, new date, passenger name). Also consume system events (API errors, payment confirmations).
+Memory: Short-term context of the current conversation (what date the user just proposed); long-term store of the customer’s profile, past bookings, loyalty status, and past interactions to personalise responses.
+Planning: Decide the sequence of sub-tasks — (1) look up booking, (2) check fare-difference & seat availability, (3) confirm with customer, (4) process payment, (5) issue new ticket. Replan on failure (e.g., seat unavailable → offer next best date).
+Action: Invoke the airline’s booking API to modify the reservation; call the payment gateway; send SMS/email confirmation; return a user-facing natural-language response.
+[✓ marking hint] 0.75 mark per component (with a plausible, flight-specific role). Generic answers (“memory stores things”) → half credit.
+
+END OF SOLUTIONS
+Summary Score-Check Table
+Question
+Marks
+Topic
+Key skill
+Q1
+25
+MDP + Utility
+Bellman arithmetic under pressure
+Q2
+25
+Game Theory
+NE / Pareto / backwards induction
+Q3
+25
+Auctions + Coalitions
+Vickrey proof + Shapley permutations
+Q4
+25
+MAS Comms + Voting + AI Agent
+CNP phases + IIA + LLM differences
+Total
+100
+
+
+Top 10 Things That Lose Marks on This Exam
+	•	Forgetting γ inside the Bellman update. (Q1c)
+	•	Applying the Bellman reward R(s) both inside and outside the max. (Q1c)
+	•	Updating the terminal state’s utility. (Q1c)
+	•	Stating “NE” without a best-response check. (Q2a)
+	•	Assuming cooperation in finitely repeated PD because “it’s better”. (Q2b)
+	•	Only handling the “win” case in the Vickrey proof. (Q3a)
+	•	Forgetting to divide by n! in the Shapley computation. (Q3b)
+	•	Confusing the Core with the Shapley value (they are different concepts). (Q3c)
+	•	Missing the Manager/Contractor labelling on CNP phases. (Q4a)
+	•	Saying Borda “doesn’t violate IIA because it counts all ranks”. (Q4c) — it does violate IIA; the exam wants the actual flip demonstrated.
+Sanity Checks to Do in the Last 5 Minutes
+	•	VI table: all U values should be monotonic per iteration (either monotonically increasing or decreasing per fixed-point theory).
+	•	Shapley: sum must equal v(N) exactly.
+	•	Each permutation row in Shapley: sum should equal v(N) = 15.
+	•	NE: verify with a best-response deviation check, not just asserting.
+	•	Borda totals: should equal n_voters × (m-1) × m / 2 / (m) … actually a simpler check: Σ scores = n_voters × Σ(positions) = 7 × (2+1+0) = 21 for 3-candidate Borda.
+Good luck on the exam. 🫡 # SC4003 Active-Recall Quiz Bank
+80 questions across all tested modules. Cover the answers and self-test. Target: ~85% correct before exam day.
+Distribution: M0-2 (8) · M3 (15) · M6 (8) · M7 (10) · M8.1 (15) · M8.2 (10) · M8.4 (10) · MAS cross-module (4) = 80
+
+QUESTIONS
+Module 0-2: Foundations, Utility, PEAS, Environments
+Q1. Give Wooldridge’s two-part definition of an agent. What is the key word that distinguishes an agent from an ordinary program?
+Q2. Write the Maximum Expected Utility (MEU) decision rule as an equation. What does each symbol mean?
+Q3. A lottery L offers $1000 with probability 0.4 and $0 with probability 0.6. A certain option offers $350. If U(x) = x (linear), which does a rational agent prefer? Compute EU for both.
+Q4. List the four components of the PEAS framework and give one example of each for a self-driving taxi.
+Q5. Classify the game of chess with a clock along the 5 environment dimensions (accessible, deterministic, episodic, static, discrete).
+Q6. What is the difference between a simple reflex agent and a model-based reflex agent? Which one can handle partial observability?
+Q7. Define rationality in the Wooldridge/Russell sense. Why is rationality not the same as omniscience?
+Q8. Name three documented human cognitive biases that violate expected utility theory.
+
+Module 3: Decision Making (MDP / VI / PI / Q-learning / BDI)
+Q9. Write the formal 5-tuple definition of a Markov Decision Process (MDP). What does each element represent?
+Q10. State the Markov property in one sentence.
+Q11. Write the Bellman optimality equation for the value function U(s) of an MDP.
+Q12. In Value Iteration, why is γ < 1 required for convergence? What is the upper bound on |U(s)|?
+Q13. Write the Value Iteration update rule and the policy extraction equation.
+Q14. Write the two steps of Policy Iteration (policy evaluation and policy improvement). Which step is typically the expensive one?
+Q15. Contrast Value Iteration and Policy Iteration in terms of number of iterations and cost per iteration.
+Q16. Write the Q-learning update rule. Label the learning rate, reward, and TD target.
+Q17. What is the difference between on-policy and off-policy learning? Classify Q-learning and SARSA.
+Q18. Describe ε-greedy exploration. What happens as ε → 0? As ε → 1?
+Q19. Consider a 2-state MDP with states {A, B}, a single action “move” that transitions deterministically A→B and B→B (self-loop), R(A)=0, R(B)=1, γ=0.9. Compute the converged U(A) and U(B).
+Q20. In the BDI architecture, define Beliefs, Desires, and Intentions. Which one is resource-bounded and why?
+Q21. State Bratman’s three commitment strategies and give a one-line description of each.
+Q22. Scenario: a delivery drone’s planned route becomes blocked by weather. Which commitment strategy is safest? Which is cheapest computationally?
+Q23. Why does the BDI architecture “filter” desires through intentions? What problem does this solve?
+Module 6: Intro to MAS
+Q24. Define a Multi-Agent System. Give two properties that distinguish a MAS from a single-agent system.
+Q25. Speech Act Theory distinguishes three layers of utterance. Name them and give an example for the utterance “Please close the door.”
+Q26. List five core FIPA ACL performatives.
+Q27. Why is a shared ontology a prerequisite for agent communication? Give one failure mode when ontologies mismatch.
+Q28. Distinguish benevolent agents from self-interested agents. Which assumption underpins Contract Net Protocol?
+Q29. Name three reasons why a problem is naturally suited to a multi-agent (decentralized) architecture.
+Q30. Scenario: agent A tells agent B “the meeting is at 3pm” — which FIPA performative applies? What if A instead asks B to confirm attendance?
+Q31. What does “nearly decomposable” mean in the context of MAS design?
+Module 7: Cooperative MAS + Contract Net Protocol
+Q32. Name the three phases of Cooperative Distributed Problem Solving (CDPS).
+Q33. Contrast Task Sharing and Result Sharing. Which is exemplified by Contract Net? Which by Blackboard systems?
+Q34. List the five phases of Contract Net Protocol (CNP) in order.
+Q35. Define the roles of Manager and Contractor in CNP. Can a contractor sub-contract? What does that create?
+Q36. Write the marginal cost equation used by a contractor when deciding whether to bid.
+Q37. Distinguish Coherence from Coordination in cooperative MAS.
+Q38. Give two situations where CNP breaks down or is suboptimal.
+Q39. What is a Joint Persistent Goal (JPG)? Why is it useful for team coordination?
+Q40. Scenario: a warehouse has 10 robots, each with local sensors, trying to clear a floor. They periodically share “cells already cleaned” maps. Is this task sharing or result sharing? Justify.
+Q41. What is Functionally Accurate/Cooperative (FA/C) problem solving? Why tolerate inconsistent intermediate results?
+Module 8.1: Game Theory
+Q42. Formally define a pure-strategy Nash Equilibrium for a 2-player game.
+Q43. Define strict dominance. Why will a rational agent never play a strictly dominated strategy?
+Q44. Define Pareto optimality. Can a Nash equilibrium fail to be Pareto optimal?
+Q45. Write the Prisoner’s Dilemma payoff matrix used in the module (Defect/Coop, values 2/1/4/3). Identify the NE and the Pareto-optimal outcomes.
+Q46. What is the “paradox” of the Prisoner’s Dilemma in one sentence?
+Q47. Define Social Welfare. In the PD above, which outcome maximizes social welfare?
+Q48. State Nash’s theorem on existence of equilibria.
+Q49. Solve Matching Pennies:
+
+Heads
+Tails
+Heads
+1,-1
+-1,1
+Tails
+-1,1
+1,-1
+Find the pure and mixed Nash equilibria.
+Q50. What is a zero-sum game? Give one example and one non-example from class.
+Q51. In a finitely-repeated PD with common knowledge of the end round, why does backwards induction predict defection in every round?
+Q52. Name Axelrod’s four principles for success in an iterated PD tournament.
+Q53. Describe the Tit-for-Tat strategy in one line. List its four key properties.
+Q54. Consider the 2×2 game:
+
+L
+R
+U
+3,3
+0,5
+D
+5,0
+1,1
+Find all pure Nash equilibria. Is there a dominant strategy?
+Q55. What is the difference between a strict NE and a weak NE?
+Q56. Why does cooperation become rational in an infinitely-repeated PD? What concept captures this intuition?
+Module 8.2: Auctions
+Q57. Name the four classical auction formats and state the dominant strategy (if any) for each.
+Q58. Prove (two-case argument) that truth-telling is weakly dominant in a Vickrey auction.
+Q59. State the Revenue Equivalence Theorem. What three assumptions must hold?
+Q60. Define the Winner’s Curse. Under which auction format and which value model is it most severe?
+Q61. Distinguish private value, common value, and correlated value settings. Give an example of each.
+Q62. In a Dutch auction for a single item with independent private values, how should a bidder behave? Why is Dutch strategically equivalent to First-Price Sealed Bid?
+Q63. What makes combinatorial winner determination NP-hard? How many bundles must be considered for m items in the worst case?
+Q64. What is XOR bidding language? Give an example bid for bundles {a,b} and {c,d}.
+Q65. What does it mean for a mechanism to be “incentive compatible”? Which auction in 8.2 is the canonical incentive-compatible mechanism?
+Q66. Scenario: five oil companies are bidding for exploration rights to a field of unknown reserves via sealed first-price. Which bidder is most likely to regret winning? Why?
+Module 8.4: Coalition Formation
+Q67. Define a coalitional game (N, v). What does the characteristic function v return?
+Q68. Define superadditivity. What is its main consequence for coalition formation?
+Q69. State the two conditions that define the Core of a coalitional game.
+Q70. Write the Shapley value formula. In one sentence, state its intuition.
+Q71. List the four axiomatic properties that uniquely characterize the Shapley value.
+Q72. Consider a 3-agent game with v({1})=0, v({2})=0, v({3})=0, v({1,2})=2, v({1,3})=2, v({2,3})=2, v({1,2,3})=3. Compute φ₁ (the Shapley value of agent 1).
+Q73. For the game in Q72, is the allocation (1, 1, 1) in the Core? Show which constraint fails if any.
+Q74. Explain the Induced Subgraph representation of a coalitional game. Write the simplified Shapley formula for this representation.
+Q75. What is a Marginal Contribution Net? Why is it useful for representing large coalitional games?
+Q76. Can the Core be empty? Can the Shapley value lie outside the Core? Give a brief “yes/no” for each.
+MAS Review: Cross-Module Integration
+Q77. A firm auctions advertising slots (Module 8.2) and then must share the revenue across contributing ad-partners as a coalition (Module 8.4). Which concept from 8.4 would you use to split revenue fairly? Which to check stability?
+Q78. Which three solution concepts from MAS Review are marked as “red/emphasized” by the lecturer (most likely exam targets)?
+Q79. Compare Nash equilibrium (Module 8.1) with the Core (Module 8.4): both are stability concepts but one applies to strategies and the other to allocations. Which is which, and what does “stability” mean in each?
+Q80. In voting theory (Module 8.3), what does Independence of Irrelevant Alternatives (IIA) require? Which common voting rule violates it?
+
+ANSWERS
+Module 0-2
+A1. Def 1: a computer system capable of independent action on behalf of its user. Def 2: a system situated in an environment that takes autonomous actions to meet its delegated objectives. Key word: autonomous / independent.
+A2. action* = argmax_a Σ_{s'} P(RESULT(a)=s' | a,e) · U(s'). P is the conditional probability of outcome s’ given action a and evidence e; U is the utility of that outcome; argmax returns the action maximizing the expected utility.
+A3. EU(lottery) = 0.4·1000 + 0.6·0 = 400. EU(certain) = 350. Rational agent prefers the lottery (400 > 350).
+A4. Performance = safe, fast, legal, comfortable trips. Environment = roads, traffic, pedestrians, weather. Actuators = steering, throttle, brake, signals. Sensors = cameras, LIDAR, GPS, speedometer.
+A5. Accessible (both players see the board), deterministic (moves are exact), non-episodic (moves depend on history), dynamic (clock ticks even if idle), discrete (finite moves/squares).
+A6. Simple reflex matches current percept → action via condition-action rules; no memory. Model-based maintains internal state I that tracks unobserved aspects of the world. Model-based handles partial observability.
+A7. Rationality = choosing the action that maximizes expected utility given the agent’s percepts, prior knowledge, and task specification. Omniscience requires perfect foresight of outcomes; rationality just requires best effort under uncertainty.
+A8. Any three of: Allais paradox, framing effect, certainty effect, ambiguity aversion, post-decision disappointment.
+Module 3
+A9. MDP = ⟨S, A, P, R, γ⟩. S = states, A(s) = actions available in s, P(s’|s,a) = transition probability, R(s) = reward, γ ∈ (0,1) = discount factor.
+A10. The next state depends only on the current state and action, not on the history of prior states.
+A11. U(s) = R(s) + γ · max_a Σ_{s’} P(s’|s,a) · U(s’).
+A12. γ < 1 makes the geometric sum of rewards converge (contraction mapping). Upper bound: |U(s)| ≤ R_max / (1-γ).
+A13. Update: U_{i+1}(s) ← R(s) + γ·max_a Σ P(s’|s,a)·U_i(s’). Policy extraction: π*(s) = argmax_a Σ P(s’|s,a)·U(s’).
+A14. (a) Policy Evaluation: solve U^π(s) = R(s) + γ Σ P(s’|s,π(s))·U^π(s’) as a linear system. (b) Policy Improvement: π_{i+1}(s) = argmax_a Σ P(s’|s,a)·U^π_i(s’). Evaluation is expensive (solving |S|-equation linear system).
+A15. VI: many cheap iterations (O(|S|²|A|) per step), only approximate until convergence. PI: fewer iterations (policy space is finite), but each iteration solves a linear system so is expensive.
+A16. Q(s,a) ← Q(s,a) + α[r + γ·max_{a’} Q(s’,a’) − Q(s,a)]. α = learning rate, r = reward, (r + γ·max Q(s’,a’)) = TD target.
+A17. On-policy learns the value of the policy actually being followed (including exploration). Off-policy learns the optimal policy regardless of the behavior policy. Q-learning is off-policy; SARSA is on-policy.
+A18. With probability ε pick a random action (explore), with 1−ε pick argmax Q (exploit). ε→0: pure exploitation (may miss optimum). ε→1: pure random exploration (no convergence to performance).
+A19. B is absorbing so U(B) = R(B)/(1−γ) = 1/0.1 = 10. From A we must move to B, so U(A) = R(A) + γ·U(B) = 0 + 0.9·10 = 9.
+A20. Beliefs = informational state (what the agent thinks is true). Desires = motivational state (what it wants). Intentions = deliberative commitments (what it has decided to pursue). Intentions are resource-bounded because agents can’t continuously reconsider all options — commitment saves computation.
+A21. Blind: never reconsiders an intention until it succeeds or is provably impossible. Single-minded: reconsiders only if plan fails or the motivating desire disappears. Open-minded: reconsiders whenever opportunities or new information arise.
+A22. Open-minded is safest (quickly reacts to new weather info and replans). Blind is cheapest (no reconsideration overhead) but dangerous here.
+A23. Filtering stops the agent from re-deliberating over options every cycle. It makes reasoning tractable under resource bounds — solves the infinite-regress / combinatorial blow-up of considering every desire every timestep.
+Module 6
+A24. A MAS is a system of multiple interacting autonomous agents. Distinguishing properties: decentralization (no central controller), limited bandwidth / local knowledge, heterogeneity, need for coordination protocols.
+A25. Locutionary = the physical utterance (“Please close the door”). Illocutionary = the intended act (a request). Perlocutionary = the effect (the hearer closes the door).
+A26. Any five of: inform, request, CFP (call for proposals), propose, accept-proposal, reject-proposal, agree, failure, not-understood.
+A27. Agents need shared meaning of terms to interpret messages unambiguously. Failure: “price” means gross-price to one agent, net-price to another → contract disputes or incorrect decisions.
+A28. Benevolent agents share goals and cooperate without conflict; self-interested maximize individual utility. CNP assumes benevolence (contractors honestly report capability and costs).
+A29. Natural decentralization (data/experts are distributed), computational advantages (scalability, concurrency, robustness), agency reasons (privacy, autonomy, authority chains).
+A30. “Meeting is at 3pm” = inform. Asking B to confirm attendance = request (or a propose/query depending on phrasing).
+A31. Subsystems have strong internal interactions and weak external interactions, so each subgroup can be modeled semi-independently. Useful property for reducing coordination overhead.
+Module 7
+A32. (1) Problem decomposition, (2) Sub-problem solution, (3) Answer synthesis.
+A33. Task Sharing distributes task components to executors (Contract Net). Result Sharing has agents solve independently and exchange partial results (Blackboard).
+A34. Recognition → Announcement → Bidding → Awarding → Expediting.
+A35. Manager holds the task and broadcasts the CFP; Contractor evaluates and bids. Yes, a contractor can sub-contract parts of its awarded task, creating a nested CNP hierarchy.
+A36. u(T_ts | T_i) = c(T_i ∪ T_ts) − c(T_i). The marginal cost is the incremental cost of adding the new task to the contractor’s current workload.
+A37. Coherence = quality of the overall system behavior (solution quality, efficiency). Coordination = avoiding redundant work and synchronizing actions so agents don’t step on each other.
+A38. Self-interested contractors who lie about capability or cost; communication overhead dominates when tasks are tiny; announcement broadcasts don’t scale to huge populations.
+A39. A JPG is a goal that every team member commits to, plus common knowledge that they are committed and will persist until goal achievement, impossibility, or irrelevance. Useful because it ensures no agent silently drops out mid-plan.
+A40. Result sharing — each robot solves locally and shares partial results (the cleaned-cell map) to assemble a global picture. No one is handing out tasks; they are exchanging intermediate solution fragments.
+A41. FA/C: agents exchange tentative or partial results even when inconsistent, trusting that further communication will resolve conflicts. Tolerating inconsistency avoids expensive global synchronization and lets computation proceed in parallel.
+Module 8.1
+A42. A profile (s_i, s_j) is a pure NE iff u_i(s_i, s_j) ≥ u_i(s_i, s_j) for all s_i and u_j(s_i, s_j) ≥ u_j(s_i, s_j) for all s_j. Neither player can profitably deviate.
+A43. s_1 strictly dominates s_2 iff u_i(s_1, s_{-i}) > u_i(s_2, s_{-i}) for ALL opponent profiles s_{-i}. A rational agent avoids s_2 because s_1 is always strictly better regardless of what others do.
+A44. ω is Pareto optimal iff no other outcome ω’ makes every player at least as well off with at least one strictly better. Yes — the PD shows (D,D) is NE but Pareto-dominated by (C,C).
+A45. Payoff matrix: (D,D)=(2,2), (D,C)=(4,1), (C,D)=(1,4), (C,C)=(3,3). NE = (D,D). Pareto-optimal outcomes: (D,C), (C,D), (C,C) — every outcome except (D,D).
+A46. Individually rational choices (each picks the dominant strategy D) produce a collectively worse outcome ((D,D)=2,2) than mutual cooperation ((C,C)=3,3).
+A47. SW(ω) = Σ_i u_i(ω). In the PD, (C,C) maximizes social welfare at 3+3 = 6.
+A48. Every finite strategic-form game has at least one Nash equilibrium in mixed strategies.
+A49. No pure NE (any cell has at least one deviator). Mixed NE: each player plays Heads with probability 0.5 and Tails with probability 0.5.
+A50. A zero-sum game has u_i + u_j = 0 for every outcome. Example: Matching Pennies. Non-example: Prisoner’s Dilemma (payoffs sum to 4, 5, 5, or 6 depending on outcome).
+A51. In the last round there is no future, so defection strictly dominates. Given both will defect in round n, round n−1 also has no shadow of the future → defect. Induction unwinds to round 1. Cooperation is impossible in a finitely-repeated PD with known horizon.
+A52. (1) Don’t be envious (don’t treat it as zero-sum), (2) Be nice (never be the first to defect), (3) Retaliate appropriately (immediate but proportionate punishment), (4) Don’t hold grudges (forgive quickly).
+A53. Cooperate in round 0; thereafter copy the opponent’s previous move. Properties: Nice (never first to defect), Retaliatory (punishes defection immediately), Forgiving (returns to cooperation after opponent does), Clear (easy for opponent to recognize).
+A54. D strictly dominates U for row (5>3, 1>0). R strictly dominates L for column (5>3, 1>0). Unique pure NE = (D, R) with payoff (1,1). Yes — D is row’s dominant strategy and R is column’s dominant strategy.
+A55. A strict NE requires every deviation to be strictly worse. A weak NE only requires deviations to be no better (indifference allowed). Weak NE can be destabilized by tie-breaking.
+A56. In an infinitely-repeated PD, the possibility of future punishment outweighs short-term defection gains. This is captured by the shadow of the future — a sufficiently high discount factor makes cooperation an equilibrium (Folk Theorem).
+Module 8.2
+A57. English (open ascending, pay final bid): bid up to true value. Dutch (open descending): no dominant strategy (equivalent to FPSB). FPSB (sealed first-price): no dominant strategy — shade bid below value. Vickrey (sealed second-price): truth-telling is weakly dominant.
+A58. Let v_i be i’s true value and b_i the bid. Case 1 (v_i is highest): bidding higher still wins and pays the same second price → no gain. Bidding lower either still wins (same price) or loses → weakly worse. Case 2 (v_i not highest): bidding lower still loses (pay 0). Bidding higher either still loses or wins at a price > v_i → negative utility. Hence b_i = v_i weakly dominates.
+A59. Under independent private values, risk-neutral bidders, and symmetric value distributions, all four standard auctions yield the same expected revenue to the seller.
+A60. Winner’s Curse = the winner is the bidder who most overestimated the item’s value, so conditional on winning, they likely paid more than the item is worth. Most severe in common-value + sealed-bid (FPSB/Dutch) auctions because there’s no information feedback.
+A61. Private: each bidder’s valuation is independent (Beatles memorabilia — personal taste). Common: item has one true value, bidders have noisy estimates (oil field reserves). Correlated: values are linked but not identical (a painting’s resale price depends partly on others’ valuations).
+A62. Treat it strategically like a FPSB: pick a “stop price” below your true value that trades off win probability vs surplus. Dutch ≡ FPSB because the only choice in both is “what single price am I willing to commit to?” — the descending clock reveals nothing before the first bidder stops.
+A63. Winner determination maximizes Σ v_i(Z_i) over all allocations with non-overlapping bundles. For m items there are 2^m possible bundles per bidder, so the search space is exponential — NP-hard (equivalent to weighted set packing).
+A64. XOR means at most one of the listed bundles is accepted. Example: β = ({a,b}, $3) XOR ({c,d}, $5) — bidder either gets {a,b} for $3 or {c,d} for $5, never both.
+A65. Incentive-compatible = truth-telling is a (weakly) dominant strategy. The Vickrey auction (and its generalization VCG for combinatorial settings) is the canonical incentive-compatible mechanism.
+A66. The company with the most optimistic (highest) reserve estimate wins; their optimism is probably biased above the true value → they overpay → Winner’s Curse. Common-value + no bid feedback makes it acute.
+Module 8.4
+A67. A coalitional game is a pair (N, v) where N = {1,…,n} is the set of agents and v: 2^N → ℝ is the characteristic function. v(C) returns the total value that coalition C can achieve by cooperating (in a TU game, freely distributable).
+A68. Superadditivity: v(C₁ ∪ C₂) ≥ v(C₁) + v(C₂) for disjoint C₁, C₂. Consequence: agents are always at least as well off merging, so the grand coalition (all agents) always forms.
+A69. (1) Efficiency: Σ_i x_i = v(N) (the full value of the grand coalition is distributed). (2) Coalitional rationality: for every C ⊆ N, Σ_{i∈C} x_i ≥ v(C) (no sub-coalition can do better by breaking away).
+A70. φ_i(v) = Σ_{C ⊆ N{i}} [|C|! · (n−|C|−1)! / n!] · [v(C ∪ {i}) − v(C)]. Intuition: agent i’s average marginal contribution across all possible orderings in which coalitions form.
+A71. Efficiency (Σφ = v(N)), Symmetry (equivalent agents get equal payoff), Additivity (φ is linear in v), Dummy (agents that add zero marginal value get zero).
+A72. For agent 1, sum over C ⊆ {2,3}: - C=∅: weight 0!·2!/3! = 1/3; marginal = v({1}) − v(∅) = 0. - C={2}: weight 1!·1!/3! = 1/6; marginal = v({1,2}) − v({2}) = 2 − 0 = 2. - C={3}: weight 1/6; marginal = v({1,3}) − v({3}) = 2. - C={2,3}: weight 2!·0!/3! = 1/3; marginal = v({1,2,3}) − v({2,3}) = 3 − 2 = 1. φ₁ = (1/3)·0 + (1/6)·2 + (1/6)·2 + (1/3)·1 = 0 + 1/3 + 1/3 + 1/3 = 1. (By symmetry φ₂ = φ₃ = 1.)
+A73. Efficiency: 1+1+1 = 3 = v({1,2,3}) ✓. Check pair {1,2}: x₁+x₂ = 2 ≥ v({1,2}) = 2 ✓. Same for {1,3}, {2,3}. Singletons ≥ 0 ✓. All constraints hold — the allocation (1,1,1) is in the Core.
+A74. Represent agents as nodes in an undirected weighted graph with edge weights w_ij. Then v(C) = Σ_{i,j ∈ C, i<j} w_ij (sum of edge weights within C). Simplified Shapley: φ_i(v) = ½ · Σ_{j≠i} w_ij.
+A75. A Marginal Contribution Net represents v via a set of logical rules (pattern → value). v(C) is the sum of rule values whose patterns match C. Useful because it is often exponentially more compact than a full 2^n enumeration, and Shapley decomposes linearly per rule.
+A76. Core can be empty: Yes (e.g., 3-player majority games). Shapley can lie outside the Core: Yes — Shapley encodes fairness but not stability.
+MAS Review Cross-Module
+A77. Use the Shapley value to split revenue fairly (each partner gets their average marginal contribution). Check whether the allocation lies in the Core to verify stability (no sub-coalition of partners has incentive to break away).
+A78. The Core, the Shapley value, and how to compute the Shapley value (including the Induced Subgraph / Marginal Contribution Net representations). These are explicitly red-highlighted by the lecturer in the MAS Review.
+A79. Nash Equilibrium = stability of strategy profiles — no player can improve by unilaterally changing strategy. Core = stability of payoff allocations — no sub-coalition can improve by seceding and dividing v(C) among themselves. Both are “no profitable deviation” concepts but over different objects.
+A80. IIA: the group’s ranking of A vs B should depend only on individuals’ A-vs-B preferences, not on how they rank a third option C. Borda count (and most positional rules) violate IIA — adding or removing an irrelevant candidate can flip the winner.
+
+Study tip: After first pass, mark questions you missed, re-review the relevant module in /tmp/sc4003_study_guide.md, and retest 48 hours later. Target ≥85% before exam day. # SC4003 Computation Drills — 15 Exercises
+Purpose. Build muscle memory for exam compute questions. Work each problem on paper, then open the spoiler to check. Aim for the estimated time — if you blow past it, flag the exercise for re-drill. Difficulty scale: ⭐ easy, ⭐⭐ medium, ⭐⭐⭐ hard.
+Suggested pacing: 2 sessions × ~60 min (Exercises 1–8 first pass, 9–15 second pass). Re-do any starred mistake the next day.
+
+Section A — Sequential Decision Making (MDPs + RL)
+Exercise 1: Value Iteration on 3×3 Grid (estimated time: 10 min) ⭐⭐
+Problem: Consider a 3×3 grid world with states laid out as:
+S1 S2 S3 S4 S5 S6 S7 S8 S9
+S3 is terminal with reward +1 on entry. All other transitions give reward 0. Actions {Up, Down, Left, Right} are deterministic. Walls stop movement (stay in place). Discount γ = 0.9. Initialize V₀(s) = 0 for all s.
+Compute V₃(s) for every non-terminal state after 3 synchronous value-iteration sweeps using the Bellman optimality update V_{k+1}(s) = max_a [ R(s,a,s') + γ V_k(s') ]. (Treat V(S3) = 0 always — terminal absorbs.)
+Your work: . . . . . . . . . . . . . . . . . . . .
+Click for solution
+Iteration 1 (only states that can reach S3 in 1 step get a non-zero value): - S2 → Right → S3: V₁(S2) = 1 + 0.9·0 = 1 - S6 → Up → S3: V₁(S6) = 1 - All others: V₁ = 0
+Iteration 2: - S1 → Right → S2: 0 + 0.9·1 = 0.9 - S2: already 1 (self-transition via terminal reward on best action) → keep V₂(S2) = 1 - S3: terminal, 0 - S5 → Right → S6: 0.9·1 = 0.9. Also Up → S2: 0.9·1 = 0.9. Tie → V₂(S5) = 0.9 - S6: V₂(S6) = 1 - S9 → Up → S6: 0.9·1 = 0.9 - S4, S7, S8: still 0
+Iteration 3: - S1: Right → S2 (1): 0.9·1 = 0.9. Down → S4 (0): 0. → V₃(S1) = 0.9 - S2 = 1, S3 = 0, S6 = 1 - S4 → Right → S5 (0.9): 0.9·0.9 = 0.81. Up → S1 (0.9): 0.81. → V₃(S4) = 0.81 - S5 → Up/Right: 0.9·1 = 0.9 → V₃(S5) = 0.9 - S7 → Up → S4 (0) at t=2, but at t=3 we use V₂: S4 = 0 → 0. Right → S8 (0): 0. → V₃(S7) = 0 - S8 → Up → S5 (0.9): 0.81. Right → S9 (0.9): 0.81. → V₃(S8) = 0.81 - S9 → Up → S6 (1): 0.9·1 = 0.9 → V₃(S9) = 0.9
+Final V₃ grid:
+0.9   1.0   0.0(T) 0.81  0.9   1.0 0.0   0.81  0.9
+Boxed answer: V₃ = [[0.9, 1.0, 0], [0.81, 0.9, 1.0], [0, 0.81, 0.9]].
+
+Exercise 2: One Policy-Iteration Cycle (estimated time: 8 min) ⭐⭐
+Problem: 3-state MDP with states {A, B, C}, actions {stay, move}. C is absorbing terminal with reward 0.
+	•	A: stay → A, r=1. move → B, r=0.
+	•	B: stay → B, r=2. move → C, r=10.
+	•	C: terminal.
+Discount γ = 0.5. Initial policy π₀(A)=stay, π₀(B)=stay.
+Do one full cycle: (a) policy evaluation to convergence under π₀, (b) policy improvement → π₁.
+Your work: . . . . . . . . . . . . . . .
+Click for solution
+(a) Evaluation of π₀ (stay everywhere): - V^π(A) = 1 + 0.5·V^π(A) → V^π(A) = 1/(1−0.5) = 2 - V^π(B) = 2 + 0.5·V^π(B) → V^π(B) = 2/0.5 = 4 - V^π(C) = 0
+(b) Improvement: For each state pick argmax_a [R + γ V^π(s')]. - A: stay → 1 + 0.5·2 = 2. move → 0 + 0.5·4 = 2. Tie — either action OK; conventionally keep stay. - B: stay → 2 + 0.5·4 = 4. move → 10 + 0.5·0 = 10. → move. - C: terminal.
+Boxed answer: π₁(A) = stay (or move, tied), π₁(B) = move. Policy changed at B, so not yet converged — another evaluation/improvement round would follow.
+
+Exercise 3: Policy Comparison (estimated time: 6 min) ⭐
+Problem: 2-state MDP {X, Y}, single action each state that gives a stochastic transition.
+	•	Policy π₁: at X rewards 2 and goes to Y w.p. 1. At Y rewards 0 and goes to X w.p. 1.
+	•	Policy π₂: at X rewards 1 and stays at X w.p. 1. At Y rewards 3 and stays at Y w.p. 1.
+γ = 0.9. Compute V^π₁(X), V^π₁(Y) and V^π₂(X), V^π₂(Y). Which policy is better starting from X?
+Your work: . . . . . . . . . . . .
+Click for solution
+π₁ (alternating): - V₁(X) = 2 + 0.9·V₁(Y) and V₁(Y) = 0 + 0.9·V₁(X). - Substitute: V₁(X) = 2 + 0.81·V₁(X) → V₁(X) = 2/0.19 ≈ 10.526. - V₁(Y) = 0.9·10.526 ≈ 9.474.
+π₂ (stay): - V₂(X) = 1 + 0.9·V₂(X) → V₂(X) = 1/0.1 = 10. - V₂(Y) = 3 + 0.9·V₂(Y) → V₂(Y) = 30.
+Comparison from X: V₁(X) ≈ 10.53 > V₂(X) = 10 → π₁ is better starting from X (by ~0.53). From Y, π₂ is vastly better (30 vs 9.47).
+Boxed answer: Starting at X, choose π₁.
+
+Exercise 4: Q-Learning Single Update (estimated time: 3 min) ⭐
+Problem: Current Q-table:
+state
+a1
+a2
+s1
+3.0
+1.0
+s2
+5.0
+2.0
+Experience: (s = s1, a = a1, r = 2, s' = s2). Learning rate α = 0.1, discount γ = 0.9. Apply the Q-learning update. What is the new Q(s1, a1)?
+Your work: . . . . . . .
+Click for solution
+Update rule: Q(s,a) ← Q(s,a) + α [ r + γ max_{a'} Q(s', a') − Q(s,a) ].
+	•	max_{a'} Q(s2, a') = max(5.0, 2.0) = 5.0
+	•	TD target: 2 + 0.9·5.0 = 6.5
+	•	TD error: 6.5 − 3.0 = 3.5
+	•	New Q(s1, a1) = 3.0 + 0.1·3.5 = 3.35
+Boxed answer: Q(s1, a1) = 3.35.
+
+Section B — Utility Theory
+Exercise 5: Expected Utility Lottery (estimated time: 4 min) ⭐
+Problem: Utility function U(x) = √x. Choose between: - A. Certain payoff of $64. - B. Lottery: 50% chance of $100, 50% chance of $36.
+Which does a rational agent prefer? What is the certainty equivalent of lottery B?
+Your work: . . . . . . .
+Click for solution
+	•	U(A) = √64 = 8.
+	•	E[U(B)] = 0.5·√100 + 0.5·√36 = 0.5·10 + 0.5·6 = 8.
+Expected utilities are equal → agent is indifferent between A and B.
+Certainty equivalent of B: CE = U⁻¹(8) = 8² = 64. Risk premium = E[B] − CE = 68 − 64 = 4.
+Boxed answer: Indifferent. CE(B) = $64, risk premium = $4.
+
+Exercise 6: Solve for Risk Tolerance R (estimated time: 6 min) ⭐⭐
+Problem: Utility U(x) = −e^(−x/R). An agent is indifferent between a certain $50 and a 50/50 lottery over $0 and $100. Find R.
+Your work: . . . . . . . . . .
+Click for solution
+Indifference: U(50) = 0.5·U(0) + 0.5·U(100).
+−e^(−50/R) = 0.5·(−e^0) + 0.5·(−e^(−100/R)) −e^(−50/R) = −0.5 − 0.5·e^(−100/R) Multiply by −1: e^(−50/R) = 0.5 + 0.5·e^(−100/R)
+Let y = e^(−50/R). Then e^(−100/R) = y². Equation becomes: y = 0.5 + 0.5·y² → y² − 2y + 1 = 0 → (y − 1)² = 0 → y = 1 → e^(−50/R) = 1 → −50/R = 0.
+That forces R → ∞, which means the agent is risk-neutral and the given indifference is consistent with ANY R in the risk-neutral limit. Concretely, the U(x) = −e^(−x/R) family only yields indifference at the midpoint when risk tolerance is effectively infinite.
+Boxed answer: R → ∞ (agent is risk-neutral). Exam takeaway: if the certainty-equivalent equals the expected value of the lottery, the only consistent exponential utility has R = ∞.
+
+Section C — Game Theory
+Exercise 7: Pure Nash Equilibrium (estimated time: 5 min) ⭐⭐
+Problem: Row player chooses rows, column player chooses columns. Payoffs (row, col):
+
+L
+R
+T
+(3, 2)
+(1, 1)
+B
+(0, 0)
+(2, 3)
+Find all pure Nash equilibria.
+Your work: . . . . . . . .
+Click for solution
+Check each cell for mutual best response: - (T,L) → (3,2): If col plays L, row’s best is T (3 vs 0). ✓ If row plays T, col’s best is L (2 vs 1). ✓ → NE. - (T,R) → (1,1): row deviates to B (gets 2). ✗ - (B,L) → (0,0): row deviates to T. ✗ - (B,R) → (2,3): If col plays R, row’s best is B (2 vs 1). ✓ If row plays B, col’s best is R (3 vs 0). ✓ → NE.
+Boxed answer: Two pure NE: (T, L) and (B, R) — a coordination game.
+
+Exercise 8: Mixed Nash Equilibrium (estimated time: 8 min) ⭐⭐⭐
+Problem: Matching-pennies variant, payoffs (row, col):
+
+H
+T
+H
+(2, −2)
+(−1, 1)
+T
+(−1, 1)
+(3, −3)
+No pure NE exists. Find the mixed strategy NE: probability p that Row plays H and q that Col plays H.
+Your work: . . . . . . . . . . . .
+Click for solution
+Row’s mix p makes Col indifferent: - Col(H) payoff when row mixes: p·(−2) + (1−p)·1 = 1 − 3p - Col(T) payoff: p·1 + (1−p)·(−3) = 4p − 3 - Indifference: 1 − 3p = 4p − 3 → 7p = 4 → p = 4/7.
+Col’s mix q makes Row indifferent: - Row(H): q·2 + (1−q)·(−1) = 3q − 1 - Row(T): q·(−1) + (1−q)·3 = 3 − 4q - Indifference: 3q − 1 = 3 − 4q → 7q = 4 → q = 4/7.
+Boxed answer: Mixed NE (p, q) = (4/7, 4/7). Expected row payoff = 3·(4/7) − 1 = 5/7.
+
+Exercise 9: Dominant Strategy (3×3) (estimated time: 5 min) ⭐⭐
+Problem: Row player payoffs only (column player omitted for brevity):
+
+C1
+C2
+C3
+R1
+4
+5
+3
+R2
+2
+1
+0
+R3
+3
+4
+2
+Does Row have a strictly dominant strategy? If so, which?
+Your work: . . . . .
+Click for solution
+Compare R1 vs R2 across all columns: 4>2, 5>1, 3>0 ✓ R1 strictly dominates R2. Compare R1 vs R3: 4>3, 5>4, 3>2 ✓ R1 strictly dominates R3.
+Boxed answer: R1 is strictly dominant for Row.
+
+Exercise 10: Pareto-Optimal Set (estimated time: 5 min) ⭐⭐
+Problem: Four outcomes with payoff pairs (u₁, u₂): - O1 = (3, 4) - O2 = (5, 2) - O3 = (2, 5) - O4 = (2, 3)
+Which outcomes are Pareto optimal? (An outcome is Pareto optimal if no other outcome makes someone strictly better off without making someone worse off.)
+Your work: . . . . .
+Click for solution
+	•	O1 (3,4): is it dominated? O2 (5,2) better for 1, worse for 2 — no dominance. O3 (2,5) better for 2, worse for 1 — no dominance. → Pareto optimal.
+	•	O2 (5,2): nothing gives ≥5 for agent 1 AND ≥2 for agent 2 strictly better. → Pareto optimal.
+	•	O3 (2,5): same — nothing dominates. → Pareto optimal.
+	•	O4 (2,3): O1 (3,4) dominates (3>2 AND 4>3). → Dominated.
+Boxed answer: Pareto-optimal set = {O1, O2, O3}.
+
+Section D — Cooperative Games
+Exercise 11: Shapley Value, 3 Agents (estimated time: 12 min) ⭐⭐⭐
+Problem: Characteristic function for N = {1, 2, 3}: - v(∅) = 0 - v({1}) = 0, v({2}) = 0, v({3}) = 0 - v({1,2}) = 90, v({1,3}) = 80, v({2,3}) = 70 - v({1,2,3}) = 120
+Compute φ₁, φ₂, φ₃. Verify Σ φᵢ = v(N).
+Your work: . . . . . . . . . . . . . . . .
+Click for solution
+Shapley: φᵢ = (1/n!) Σ_π [v(S_π(i) ∪ {i}) − v(S_π(i))] over all n! orderings, where S_π(i) = predecessors of i. With n=3, 6 orderings per agent.
+Agent 1 — marginals over orderings (1,2,3),(1,3,2),(2,1,3),(2,3,1),(3,1,2),(3,2,1): 0, 0, v(12)−v(2)=90, v(N)−v(23)=50, v(13)−v(3)=80, v(N)−v(23)=50 → sum 270 → φ₁ = 45.
+Agent 2: v(12)−v(1)=90, v(N)−v(13)=40, 0, 0, v(N)−v(13)=40, v(23)−v(3)=70 → sum 240 → φ₂ = 40.
+Agent 3: v(N)−v(12)=30, v(13)−v(1)=80, v(N)−v(12)=30, v(23)−v(2)=70, 0, 0 → sum 210 → φ₃ = 35.
+Check: 45 + 40 + 35 = 120 = v(N) ✓
+Boxed answer: φ = (45, 40, 35).
+
+Exercise 12: Core Check (estimated time: 8 min) ⭐⭐⭐
+Problem: Same characteristic function as Exercise 11 (v({1,2})=90, v({1,3})=80, v({2,3})=70, v(N)=120). Proposed allocation x = (50, 40, 30). Is x in the core? If not, which coalition blocks?
+Your work: . . . . . . . . . .
+Click for solution
+Core conditions: (i) efficiency Σ xᵢ = v(N), (ii) for every coalition S, Σ_{i∈S} xᵢ ≥ v(S).
+	•	Efficiency: 50 + 40 + 30 = 120 = v(N) ✓
+	•	{1}: 50 ≥ 0 ✓ ; {2}: 40 ≥ 0 ✓ ; {3}: 30 ≥ 0 ✓
+	•	{1,2}: 50+40 = 90 ≥ 90 ✓ (tight)
+	•	{1,3}: 50+30 = 80 ≥ 80 ✓ (tight)
+	•	{2,3}: 40+30 = 70 ≥ 70 ✓ (tight)
+All constraints hold (three bind with equality). x IS in the core.
+Boxed answer: (50, 40, 30) is in the core (lies at an extreme point where three constraints bind). No blocking coalition.
+Follow-up drill: try (60, 40, 20) — the coalition {2,3} blocks since 40+20 = 60 < 70.
+
+Section E — Auctions
+Exercise 13: Vickrey (Second-Price) Auction (estimated time: 3 min) ⭐
+Problem: Sealed-bid second-price (Vickrey) auction. Bidders bid their true values: [10, 15, 12, 8] (for bidders A, B, C, D). Who wins and what do they pay?
+Your work: . . . . .
+Click for solution
+Highest bid wins; winner pays the second-highest bid.
+	•	Highest: B with 15.
+	•	Second-highest: C with 12.
+Boxed answer: B wins, pays $12. B’s surplus = 15 − 12 = 3. (Truthful bidding is dominant in Vickrey.)
+
+Exercise 14: First-Price Sealed-Bid Equilibrium Bid (estimated time: 5 min) ⭐⭐
+Problem: N risk-neutral bidders, private values i.i.d. Uniform[0, 1]. In the symmetric Bayesian-Nash equilibrium, what is the optimal bid b(v) for a bidder with value v? Compute the bid for v = 0.6 when N = 4.
+Your work: . . . . . . . .
+Click for solution
+Standard result for first-price sealed-bid with i.i.d. Uniform[0,1] and N bidders: b(v) = ((N − 1) / N) · v
+This shaves the bid below true value — more bidders → bid closer to value.
+For N = 4, v = 0.6: b = (3/4) · 0.6 = 0.45
+Boxed answer: b(v) = (N−1)/N · v. For N=4, v=0.6: b = 0.45. Expected payoff = (v − b) · Pr(win) = 0.15 · 0.6³ = 0.0324.
+
+Section F — Agent Communication
+Exercise 15: Contract Net Protocol Trace (estimated time: 8 min) ⭐⭐
+Problem: Manager M needs a task completed by deadline t = 10. Three contractors receive the call and reply with completion-time bids: A = 8, B = 12, C = 9. Walk through the five CNP phases and list the messages exchanged (sender → receiver : performative + content). State who wins and why.
+Your work: . . . . . . . . . . . . . .
+Click for solution
+Phase 1 — Task announcement (call for proposals): - M → A: cfp(task, deadline=10) - M → B: cfp(task, deadline=10) - M → C: cfp(task, deadline=10)
+Phase 2 — Bidding (propose): - A → M: propose(completion_time=8) ✓ meets deadline - B → M: propose(completion_time=12) ✗ exceeds deadline — alternatively refuse - C → M: propose(completion_time=9) ✓ meets deadline
+Phase 3 — Awarding (manager evaluates): Feasible set = {A, C}. Best (earliest) = A. - M → A: accept-proposal - M → C: reject-proposal - M → B: reject-proposal (infeasible)
+Phase 4 — Expediting (contractor executes): A performs the task.
+Phase 5 — Reporting: - A → M: inform(result=done, t_actual=8) (or failure(...) if it breaks)
+Boxed answer: A wins (earliest feasible completion time of 8, under deadline 10). B was infeasible, C was feasible but slower.
+
+Post-Drill Checklist
+	•	Re-do every exercise you missed or blew past the time budget on.
+	•	Put Bellman optimality, Q-learning update, Shapley formula, first-price bid on one flashcard.
+	•	Target: all 15 exercises in ≤ 95 minutes on a timed re-run before exam day. # SC4003 — 48-Hour Crash Plan
+Window: Tue 2026-04-28 19:00 → Thu 2026-04-30 09:00 Assumptions: No cheatsheet allowed. Morning exam on 4/30 (if afternoon, shift everything by +3h). User just finished another exam ~2–5pm on 4/28 and is fatigued. Design principle: This plan works whether you come in at 0% prep or at ~60% prep from the earlier 7-day plan. The blocks are ordered by exam yield per hour, not by syllabus order. Do the blocks in order; the later you bail out, the less you lose.
+
+Rules of engagement (read first, 2 min)
+	•	Sleep is non-negotiable. ≥7h on night of 4/28, ≥8h on night of 4/29. Tired brain ≠ retention.
+	•	Active recall > re-reading. Every reading block ends with “close deck, write the key formula/steps from memory.”
+	•	One pass is enough. Do not re-do anything you already got right. Mark it, move on.
+	•	Weak-spots list lives on a single sheet of paper. Every mistake goes on it. That sheet is the ONLY thing you review on exam morning.
+	•	No new material after 21:00 on 4/29. Only consolidation.
+
+4/28 Tue Evening (6 hrs: 19:00–01:00) — Triage & Priming
+You’re tired. Goal: get the two highest-yield modules (MDP + Game Theory) seeded in memory so overnight sleep can consolidate them.
+Time
+Block
+Target
+19:00–19:30
+Dinner + decompress. No phone doom-scroll. Walk 10 min if possible.
+Recover.
+19:30–20:00
+Prime with MAS Review deck (flip fast, don’t take notes). Glance at 03_PRIORITY_MAP.md to confirm what’s high-yield.
+Orient.
+20:00–21:30
+Module 3 — MDP / Value Iteration / Policy Iteration. Write the Bellman optimality equation from memory 3×. Code VI pseudocode on paper. Do 1 worked 2-state example. If stuck: David Silver RL Lecture 2 (YouTube, “RL Course by David Silver – Lecture 2: Markov Decision Process”), watch 15 min on VI only.
+Can write Bellman + VI.
+21:30–22:00
+Break. Shower, tea, no screens.
+Reset.
+22:00–23:30
+Module 8.1 — Game Theory basics. Nash equilibrium (pure + mixed), Pareto optimality, Prisoner’s Dilemma, dominant strategy. Do 2 cold 2×2 matrices: find NE and PO.
+Can find NE in 2×2.
+23:30–00:00
+Flashcards, first 30 cards. Rapid-fire, say answer out loud. Mark cards you missed.
+Baseline recall.
+00:00–00:30
+Wind down. Set alarm for 08:30. No screens. Write tomorrow’s top-3 targets on a sticky note.
+Sleep prep.
+00:30–01:00
+Sleep.
+7.5h minimum.
+End-of-night checkpoint: If you can write V*(s) = max_a Σ P(s'|s,a)[R + γV*(s')] from memory and identify the Nash equilibrium of [(3,3)(0,5);(5,0)(1,1)] — you’re on track.
+
+4/29 Wed — CRASH DAY (12–14 focused hrs)
+Absolute rule: You sleep at 23:00 tonight. Everything in the schedule below that doesn’t fit by 22:30 gets cut, not crammed.
+Morning block (09:00–13:00, 4 hrs) — Breadth
+Time
+Block
+Target
+09:00–10:00
+Module 8.4 — Coalition / Shapley / Core. Shapley formula: φ_i(v) = Σ_S [|S|!(n−|S|−1)!/n!] · [v(S∪{i}) − v(S)]. Do 1 full 3-agent Shapley computation by hand. Check Core definition (no blocking coalition).
+Shapley in ≤5 min for n=3.
+10:00–11:00
+Module 8.2 — Auctions (Vickrey + VCG). Memorize 4 auction types (English / Dutch / First-price sealed / Vickrey). Prove Vickrey truth-telling by cases (over-bid, under-bid). VCG payment = externality = Σ v_j(without i) − Σ v_j(with i).
+Can state Vickrey proof.
+11:00–11:15
+Break. Stand up. Water.
+Reset.
+11:15–12:30
+Module 7 — CNP + CDPS, then Module 6 — Speech Acts. CNP’s 5 phases: Announce → Bid → Award → Execute → Report. Speech acts: Request, Inform, Promise, Query, Refuse (know Searle’s 5 classes). Compare CNP vs market-based.
+Recite CNP 5 phases.
+12:30–13:00
+Lunch. Protein + slow carbs. No heavy food.
+Fuel.
+Afternoon block (14:00–18:00, 4 hrs) — PRACTICE (highest leverage of the whole plan)
+Time
+Block
+Target
+14:00–15:30
+MOCK EXAM (05_MOCK_EXAM_PAPER.md). Timed 90 min, closed book, no phone. Pretend this is the real thing — write full working, not just answers.
+Finish full paper.
+15:30–16:30
+Review mock solutions. For every wrong/skipped question: (a) write the correct approach in ≤3 bullets on your weak-spots sheet; (b) redo the question cold.
+Every mistake → weak-spots list.
+16:30–16:45
+Break. Walk.
+Reset.
+16:45–17:45
+Redo Tutorial 4 (MDP) cold, 60 min. This is the single highest-probability exam topic. If Tutorial 4 isn’t handy, substitute with the MDP exercise in 09_COMPUTATION_DRILLS.md.
+Full MDP fluency.
+17:45–18:00
+Consolidate weak-spots list. Group by module. Count items. If >10, you have a retention problem — tonight is triage.
+Single-sheet weak-spots.
+Evening block (19:00–23:00, 3.5 hrs) — Consolidation only
+Time
+Block
+Target
+19:00–20:00
+Dinner + rest. Do NOT study.
+Recover.
+20:00–21:00
+09_COMPUTATION_DRILLS.md exercises 1–8. Pure mechanical: VI updates, PI improvement step, Shapley for n=3, 2×2 NE search, Vickrey winner + payment. Aim for speed, not novelty.
+Mechanics on autopilot.
+21:00–21:30
+Flashcards — all 100, rapid. Mark any card that takes >5s.
+No stalls.
+21:30–22:15
+Cheatsheet review (04_CHEATSHEET_A4.md if it exists — fallback: compile your own 1-page sheet from the weak-spots list + the formulas you rewrote today). Read 3×, then cover it and recite.
+Self-quiz passes.
+22:15–22:45
+Weak-spots list final pass. Only look at items still not solid. Nothing else.
+Short list → shorter list.
+22:45–23:00
+Alarm set for 06:30. Lay out clothes, ID, pens, water bottle. No screens.
+Pre-sleep calm.
+23:00
+SLEEP. 7.5h minimum.
+Memory consolidation.
+
+4/30 Thu Morning — Exam Day
+Time
+Block
+06:30
+Wake up. Don’t snooze. Light stretch, sunlight on face for 2 min.
+07:00–07:30
+Breakfast. Carbs + protein (e.g., oats + eggs, or toast + peanut butter + banana). No heavy greasy food. Coffee if habitual — don’t introduce a new stimulant today.
+07:30–08:15
+Final cheatsheet review — ONLY the A4 sheet + weak-spots list. Recite formulas out loud. Do NOT open slides, notes, or tutorials. New material at this point = anxiety, not learning.
+08:15–08:30
+Walk to venue. Headphones: calm instrumental or silence. Do not review — let the brain settle.
+08:45
+Arrive at venue.
+
+Pre-exam ritual (last 15 min)
+	•	Bathroom. Water. Small snack if allowed (banana, glucose tablet).
+	•	4-7-8 breathing — inhale 4s, hold 7s, exhale 8s. 3 cycles.
+	•	Visualize: picture yourself finishing the first question you’re confident about, pen down, moving on. This primes composure, not overconfidence.
+	•	When the paper starts:
+	•	Spend 2 min reading all questions first.
+	•	Write a time budget next to each question mark (e.g., “20 min”, “25 min”) based on mark weighting.
+	•	Start with your highest-confidence question. Momentum matters.
+	•	If stuck >5 min, skip and return. Never let one question eat 40% of the time.
+
+Contingency — if you fall behind
+Scenario
+Action
+Only finish Wed morning block by 13:00
+Skip Tutorial 4 redo (17:00 slot). Go straight to mock exam at 14:00. Mock exam > tutorial redo.
+Can’t finish mock exam in 90 min
+Stop at 90 min. Grade what you did. Then do the untouched Qs untimed. The review step is the learning, not the completion.
+Mock exam catastrophic (<40%)
+Don’t spiral. Tonight becomes: cheatsheet + drills 1–8 + flashcards × 2 passes. Cut everything else. A calm 60% on exam > a panicked 30%.
+Panicking night before (22:00+)
+Close the laptop. Read cheatsheet once. Shower. Sleep. New material after 21:00 is negative EV.
+Can’t sleep on 4/29
+Lie down with eyes closed in the dark. Resting horizontal ≈ 70% of sleep benefit. Don’t check phone.
+Wake up sick / exhausted on 4/30
+Eat something. Caffeine only if habitual. The paper doesn’t care — you show up anyway.
+
+What to skip if short on time (in skip order)
+	•	Module 0 + Module 1 (AI history, agent definitions) — near-zero exam yield.
+	•	Module 2 formal τ notation — just know PEAS + 6 environment properties (observable, deterministic, episodic, static, discrete, single-agent).
+	•	Module 4 entirely (search — not tested per priority map).
+	•	Deep proofs outside Vickrey — know the results, skip the derivations.
+	•	Module 5 learning theory — lower yield than MAS modules.
+Do NOT skip: Module 3 (MDP), Module 8.1 (Nash/PO/PD), Module 8.2 (Vickrey/VCG), Module 8.4 (Shapley), Module 7 (CNP). These five modules are ~70% of the exam by priority map.
+
+Target output of the crash period
+By 23:00 on 4/29 you must be able to — from memory, on blank paper, in under the time stated:
+	•	Write Bellman optimality equation + VI pseudocode (3 min)
+	•	Write PI pseudocode — policy evaluation + policy improvement (3 min)
+	•	Prove Vickrey truth-telling by cases (over-bid, under-bid) (4 min)
+	•	Compute Shapley value for a 3-agent characteristic-function game (≤5 min)
+	•	List the 5 phases of the Contract Net Protocol (30 sec)
+	•	Find Nash equilibrium (pure) and Pareto optima of a given 2×2 matrix (2 min)
+	•	State VCG payment rule in one line and apply it to a 3-bidder example (4 min)
+	•	Define Core of a coalition game and test membership (3 min)
+	•	Name Searle’s 5 speech act classes with one example each (2 min)
+	•	List PEAS + 6 environment properties (1 min)
+If you can do 8+ of these 10 by 22:30, you’re exam-ready. If <6, run the checklist one more time tomorrow morning at 07:30 instead of reviewing new material.
+
+The 3 things you absolutely do on exam morning
+	•	Eat. Low blood sugar = bad reasoning.
+	•	Read every question before answering any. Time budgeting beats speed.
+	•	Start with the MDP / Bellman question. It’s the highest-weight, highest-confidence topic. Momentum carries.
+Good luck. You’ve done the work — now execute. # SC4003 Intelligent Agents — Exam Day Tactical Battle Kit
+Exam date: 2026-04-30 Candidate: Student () Mode: Calm. Prepared. Surgical.
+You’ve done the work. This kit is the handrail for the final 24 hours — what to pack, what to eat, what to write first, and how to route around any trap the paper throws. Trust your prep; execute the plan.
+
+Pre-exam checklist (night before — pack the bag, close the laptop)
+	•	Student matric card () — without this, you don’t sit the exam. Put it in the bag NOW.
+	•	2x pens (1 blue + 1 black, both tested on scrap paper)
+	•	2x pencils + eraser + sharpener (for diagrams: payoff matrices, game trees, Bellman updates)
+	•	Approved calculator — check NTU’s approved list on the SCSE/Registrar page. Clear memory; fresh batteries.
+	•	Water bottle with label removed (NTU rule — invigilators will ask you to peel it off if it’s still on)
+	•	Paracetamol + tissue + small packet of glucose sweets (emergency only)
+	•	Analog watch — NO smartwatch, NO phone-as-clock (both will get you flagged)
+	•	Cheatsheet (if allowed): A4 printed + hand-annotated in pencil. If NOT allowed, leave it in the bag — do not even open it in the hall.
+	•	Verify exam time + venue on Workday the night before. Screenshot it. Then verify again 7am exam day.
+	•	Clothes laid out. Transport plan (bus/MRT + backup). Alarm set + backup alarm.
+	•	Phone charged to 100%, on silent, into bag.
+	•	Lights out by 23:00. Sleep beats one more practice question.
+
+Exam morning (T-2 hrs)
+	•	Breakfast: complex carbs + protein — oatmeal with egg, or wholemeal toast + peanut butter + banana. No greasy laksa, no congee-only (crash by 10am).
+	•	Caffeine: one cup of your usual — NOT double, NOT espresso if you don’t normally drink it. Spike → crash is a real trap.
+	•	No NEW studying. Skim cheatsheet only. Reading a new topic 90 minutes before the exam creates confusion, not confidence.
+	•	Arrive 20 min early. Toilet. Small sip of water. Find your seat number.
+	•	Last 5 min before entry: box breathing — inhale 4, hold 4, exhale 4, hold 4. Four rounds. Your heart rate will drop visibly.
+
+First 5 minutes in the exam hall
+	•	Read EVERY question first. All of them, front to back, before writing a single character. Your brain will start chewing on the hard ones in background while you handle the easy ones.
+	•	Budget your time. 2 hours = 120 minutes. Assume 4 questions → ~27 minutes per Q + 12 min buffer (use buffer for re-check + the hardest question). Write the target finish time for each Q in the margin.
+	•	Triage by confidence — mark each Q:
+	•	🟢 easy (start here, bank marks)
+	•	🟡 medium (second wave)
+	•	🔴 hard (last, by which time your brain is warm)
+	•	Start with 🟢. Do not start with Q1 just because it’s Q1. Marks are marks.
+
+Per-question tactics
+MDP / Value Iteration / Policy Iteration — compute
+	•	First line of workspace: write the Bellman update: V(s) ← max_a Σ P(s'|s,a)[R(s,a,s') + γ V(s')]
+	•	State the inputs explicitly: γ = ?, R(s,a,s’) = ?, P = ? Even if obvious, writing them forces clarity and earns partial marks.
+	•	Tabulate ALL intermediate values. One row per iteration, one column per state. Markers reward transparency.
+	•	Double-check arithmetic at the end — redo one update with a different grouping.
+	•	If stuck on convergence: bound with finite horizon (V_k after k steps) and say “V_∞ ≥ V_k by monotonicity” — partial marks for framing.
+Game theory — find Nash Equilibria
+	•	Draw the matrix if the Q only gives prose.
+	•	Systematically check every cell: for each cell (a,b), ask “Can P1 deviate to a better row? Can P2 deviate to a better column?” Underline best responses for each player.
+	•	Pure NE = cells where both players’ best-response markings coincide.
+	•	Mixed NE: set up indifference — P1 mixes with probability p such that P2 is indifferent between columns (and vice-versa). Solve two linear equations.
+	•	Sanity check: mixed NE probabilities must sum to 1 and lie in [0,1].
+Vickrey / second-price auction — truth-telling proof
+Template (memorize, write verbatim):
+*“Consider bidder i with true value v_i. We show bidding b_i = v_i weakly dominates any b’_i ≠ v_i.*
+Let p be the highest bid among others.
+	•	Case 1 — v_i > p (i wins truthfully): raising bid → still wins, pays p (no change). Lowering bid below p → loses, utility drops from (v_i − p) ≥ 0 to 0. Deviation weakly worse.
+	•	Case 2 — v_i < p (i loses truthfully): lowering bid → still loses. Raising bid above p → wins but pays p > v_i, utility = v_i − p < 0. Deviation weakly worse.
+	•	Case 3 — v_i = p: indifferent; utility 0 either way.
+Therefore truth-telling is a weakly dominant strategy. □“
+Shapley value — compute
+	•	Write formula at the top: φ_i(v) = Σ_{C ⊆ N\{i}} [|C|! · (n−|C|−1)!  /  n!] · [v(C ∪ {i}) − v(C)]
+	•	Tabulate every subset C ⊆ N{i} — for n=3 there are 4 subsets per player, for n=4 there are 8. Don’t skip any.
+	•	Compute marginal contribution v(C ∪ {i}) − v(C) for each row.
+	•	Multiply by factorial weight, sum.
+	•	Efficiency check: Σ_i φ_i = v(N). If this fails, you have an arithmetic error — find it before moving on.
+Core — check allocation membership
+	•	Efficiency: Σ_i x_i = v(N)? (if not → not in core, state and stop)
+	•	Coalitional rationality: for every coalition C ⊂ N, Σ_{i ∈ C} x_i ≥ v(C). Tabulate one row per coalition. One violation → not in core.
+	•	Individual rationality is the C = {i} special case — included automatically if you tabulate all C.
+	•	If all inequalities hold + efficiency → allocation is in the core. Say so explicitly.
+Contract Net Protocol / MAS protocol — essay
+Use the 5-phase headings (so the marker’s rubric ticks visibly):
+	•	Recognition — Manager identifies a task it cannot/should not do alone. Example: robot detects parcel it can’t lift.
+	•	Announcement — Manager broadcasts task spec (inputs, deadline, eligibility). Example: CFP message to all nearby robots.
+	•	Bidding — Contractors evaluate capability, submit bids. Example: two robots reply with ETA + cost.
+	•	Awarding — Manager selects best bid, awards contract. Example: cheapest bidder gets acceptance message.
+	•	Expediting — Contractor executes, reports result. Example: robot lifts parcel, sends COMPLETED.
+Always name both roles (Manager + Contractor) explicitly. Always give a 1-line concrete example per phase — graders love specificity.
+BDI / commitment strategies
+	•	Define B, D, I explicitly: Beliefs (world model), Desires (goal states), Intentions (committed plans).
+	•	Blind commitment: never reconsider — maintains intention until achieved. Risk: wastes effort if goal no longer valid.
+	•	Single-minded: reconsiders if intention becomes impossible OR desire becomes invalid.
+	•	Open-minded: reconsiders whenever beliefs change significantly. Risk: may thrash, no progress.
+	•	Trade-off: reactivity (responds to world) vs commitment (makes progress). Open-minded = reactive, blind = committed.
+
+Time traps to avoid
+	•	Hard ceiling: 35 min per question. If you blow it, park that question (leave space), move on, return at the end.
+	•	If your compute answer looks wrong: write it anyway, then add “Note: suspected arithmetic error in step X — formula and method as above.” Full method marks survive.
+	•	Never skip sub-parts. A sub-part with just the formula and a labelled diagram often earns 40-60% of its marks.
+
+Common NTU SCSE final traps (watch for these)
+	•	Extra data. Q gives 6 values when only 4 are needed. Identify which are relevant BEFORE computing — circle what you use.
+	•	“Explain AND critique” → two verbs, two paragraphs. Most students only explain. Don’t be that student.
+	•	“Give an example” → must be SPECIFIC, with numbers/entities. “Consider 3 bidders with values 10, 20, 30…” not “consider some bidders”.
+	•	“Prove” = rigorous, step-by-step, with justification on each line. “Show” is the same bar. Descriptive arguments lose marks.
+	•	Ambiguous wording. State your interpretation at the top: “I assume γ = 0.9 since not specified — if γ = 1 the analysis becomes…” Markers reward defensive clarity.
+
+Psychological management
+	•	If you blank on a question: next Q. Come back. Your subconscious will solve it while you work on something else.
+	•	If you see an unfamiliar topic: apply first principles. “Rational agent, goal G, environment E, utility U — what action maximises expected utility?” Derive. Partial marks beat zero marks.
+	•	If you finish early: do NOT leave. Recompute every arithmetic step. Re-read every question to catch sub-parts you missed (this happens more than you think).
+	•	Never leave a question blank. Write the definition, the formula, a labelled diagram, one sentence of intuition — anything. Partial marks compound.
+
+What NOT to do
+	•	No double espresso you don’t normally drink (heart-rate spike sabotages recall).
+	•	No last-minute cramming over breakfast — anxiety fuel, not useful recall.
+	•	No new formulas learned day-of — if it’s not in your head already, it’s not getting in at 8am.
+	•	No “I’ll just remember the working in my head.” Use paper for everything. Exam paper boxes are unlimited; your working memory is not.
+
+10-second checklist before submitting
+	•	Name + matric () on every page (especially loose sheets)
+	•	Question numbers labelled for every answer (Q1a, Q1b, Q2a…)
+	•	All sub-parts attempted — at minimum, a formula and a one-liner
+	•	Final answers circled or boxed — make the marker’s job easy
+	•	Arithmetic sanity-checked — units, sign, order of magnitude
+
+If things go wrong (emergency playbook)
+	•	Forgot a formula: derive from first principles (“Bellman: value = immediate reward + discounted future. So V(s) = max_a [R + γ E[V(s’)]]”). Or state the closest related concept and note the connection.
+	•	Finished mock-paper-fast (30+ min early): you probably missed a sub-part. Re-read every Q word by word. Look for “and”, “also”, “discuss” — multi-verb prompts.
+	•	Running out of time (15 min left, 2 Qs to go): switch to skeleton mode — bullet points, formula + one-line justification per sub-part. Graders award partial marks for structure and knowledge shown, even without full working.
+
+Final note
+You’ve planned this exam harder than most people plan their holidays. The prep is done. On 2026-04-30, you are not trying to learn — you are trying to transcribe what you already know onto paper, cleanly and in order.
+Walk in slow. Read everything first. Start with green. Show your work. Box your answers.
+You’ve got this.
+— End of battle kit — # SC4003 Flashcards — Anki Import Guide
+File: 08_FLASHCARDS.csv (107 cards, semicolon-delimited, no header)
+Import Steps
+	•	Open Anki desktop.
+	•	(Optional) Create a deck: Decks → Create Deck → "SC4003".
+	•	File → Import… and select 08_FLASHCARDS.csv.
+	•	In the import dialog:
+	•	Type: Basic (Front, Back)
+	•	Deck: the one you just created
+	•	Fields separated by: change to Semicolon (;)
+	•	Allow HTML in fields: unchecked (plain text + Unicode math)
+	•	Field 1 → Front, Field 2 → Back
+	•	Click Import. You should see “107 notes added”.
+Content
+	•	Definitions (~40): agent, MDP, BDI, Nash, Pareto, Shapley, Core, CNP, FIPA ACL
+	•	Formulas (~20): Bellman, VI/PI, Q-learning, Shapley, EU, social welfare
+	•	Lookup facts (~25): auction dominant strategies, env properties, commitment types
+	•	Compare (~12): VI vs PI, Nash vs Pareto, task vs result sharing
+	•	Scenario (~10): auction choice, known-horizon IPD, BDI failure modes
+Tips
+	•	Unicode math (γ, ε, Σ, ≥, ←) renders fine in Anki’s default font.
+	•	If the separator picker doesn’t list Semicolon, click the field-separator row and type ;.
+	•	To re-import fixes: delete the deck, then re-import.

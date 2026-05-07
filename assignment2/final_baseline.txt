@@ -1,0 +1,31 @@
+
+========== Baseline Tournament (1000 iterations) ==========
+Rank Player                     Mean        Std       1st%
+-------------------------------------------------------------
+1    student             167.10       4.54      31.7%
+2    Tolerant                 167.07       4.49      32.7%
+3    T4T                      164.89       5.49      20.0%
+4    Freaky                   159.20       8.14       8.0%
+5    Nice                     158.94       5.25       2.6%
+6    Nasty                    156.90       6.58       2.4%
+7    Random                   155.53       7.03       2.6%
+
+========== Head-to-Head: student's avg score/round by partner pair ==========
+partners ↓→       Nice     Nasty    Random  Tolerant    Freaky       T4T
+Nice              6.00      3.00      4.50      6.00      4.50      6.00
+Nasty             3.00      1.98      3.46      3.00      2.53      2.02
+Random            4.50      3.46      3.93      4.51      3.96      3.93
+Tolerant          6.00      3.00      4.51      6.00      4.52      6.00
+Freaky            4.50      2.53      3.96      4.52      3.46      3.96
+T4T               6.00      2.02      3.93      6.00      3.96      6.00
+
+========== Pairwise record: student vs baseline ==========
+Opponent         My avg/r    Opp avg/r   Margin
+-----------------------------------------------------
+Nice                5.250        5.250  +0.000
+Nasty               2.620        4.876  -2.256
+Random              4.089        4.857  -0.768
+Tolerant            5.253        5.253  +0.000
+Freaky              3.852        5.134  -1.283
+T4T                 4.989        5.039  -0.051
+
